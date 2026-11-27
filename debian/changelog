@@ -1,3 +1,11 @@
+kilix-content (0.4.0+packaging5) UNRELEASED; urgency=medium
+
+  * Catalogue Qwen3.5-4B Q4_K_M as qwen3.5-4b-q4km. First use shows the
+    Apache-2.0 text and a decline downloads nothing. The GGUF is not
+    packaged.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 27 Nov 2026 12:40:00 +0000
+
 kilix-content (0.4.0+packaging3) UNRELEASED; urgency=medium
 
   * Select the reviewed Ask release of Needle and the noninteractive

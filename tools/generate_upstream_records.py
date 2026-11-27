@@ -90,6 +90,9 @@ PIN_NAMES = (
     # Owner determination 2026-11-08: Whisper large-v3 for Kilix Playalong
     # lyrics in any language, installed only after a yes; medium.en's terms.
     "faster-whisper-large-v3.json",
+    # Requirement 14: Qwen3.5-4B Q4_K_M GGUF, lazy install after the Apache-2.0
+    # text. The weights stay upstream; context 32,768 is on the pin for consumers.
+    "qwen3.5-4b-q4km.json",
 )
 
 LICENSORS = {
@@ -114,6 +117,7 @@ LICENSORS = {
     "paradee-8m-v1.2": ["Sahil Mahendrakar"],
     "en-core-web-sm-3.8.0": ["ExplosionAI GmbH"],
     "qwen-0.8b-no-loop-02": ["Alibaba Cloud / Qwen"],
+    "qwen3.5-4b-q4km": ["Alibaba Cloud / Qwen"],
     "vibevoice-asr-bitnet": ["Microsoft Corporation"],
     "yolox_s": ["Megvii (Base Detection / Megvii Inc.)"],
     "yolox_tiny": ["Megvii (Base Detection / Megvii Inc.)"],

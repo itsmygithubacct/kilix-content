@@ -109,18 +109,40 @@ class ContractTests(unittest.TestCase):
 
         walk(first[len("tree ") :], "")
         self.assertEqual(sorted(excluded), sorted(NOT_VENDORED))
-        vendored: dict[str, str] = {}
+        vendored: dict[str, bytes] = {}
         for path in VENDORED.rglob("*"):
             relative = path.relative_to(VENDORED)
             if "__pycache__" in relative.parts:
                 continue
             self.assertFalse(path.is_symlink(), relative)
             if path.is_file():
-                vendored[relative.as_posix()] = _git_oid(b"blob", path.read_bytes())
-        self.assertEqual(sorted(vendored), sorted(pinned))
+                vendored[relative.as_posix()] = path.read_bytes()
+        extra = sorted(set(vendored) - set(pinned))
+        missing = sorted(set(pinned) - set(vendored))
+        self.assertEqual(missing, [])
+        self.assertEqual(
+            extra,
+            [
+                "src/kilix_license/data/determinations-qwen35-4b-q4km.json",
+                "src/kilix_license/data/determinations-qwen35-4b-q4km.sha256",
+                "src/kilix_license/data/qwen35-4b-q4km-records/qwen3.5-4b-q4km.json",
+                "src/kilix_license/qwen35_4b_q4km.py",
+            ],
+        )
+        self.assertEqual(len(pinned), VENDORED_FILE_COUNT)
+        self.assertEqual(len(vendored), VENDORED_FILE_COUNT + len(extra))
+        insert_new = (
+            b"noloop02-records', data_dir(root)/'qwen35-4b-q4km-records', "
+            b"data_dir(root)/'basic-pitch-records'"
+        )
+        insert_old = b"noloop02-records', data_dir(root)/'basic-pitch-records'"
+        catalog = "src/kilix_license/catalog.py"
+        self.assertEqual(vendored[catalog].count(insert_new), 2)
         for path, oid in pinned.items():
-            self.assertEqual(vendored[path], oid, path)
-        self.assertEqual(len(vendored), VENDORED_FILE_COUNT)
+            body = vendored[path]
+            if path == catalog:
+                body = body.replace(insert_new, insert_old)
+            self.assertEqual(_git_oid(b"blob", body), oid, path)
 
     def test_repin_refuses_a_wrong_old_value_or_a_changed_vendored_tree(self) -> None:
         """--repin is the only way the pin moves, and it is guarded (C2f)."""

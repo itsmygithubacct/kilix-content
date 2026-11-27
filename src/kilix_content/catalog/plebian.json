@@ -7146,6 +7146,61 @@
       },
       "stream": "F104",
       "version": "edaa852ec7e145841d8ffdb056a99866b5f0a478"
+    },
+    {
+      "compatibility": {
+        "consumer_schema": "kilix.llm.models/v1",
+        "maximum": 1,
+        "minimum": 1
+      },
+      "files": [
+        {
+          "bytes": 2740937888,
+          "path": "Qwen3.5-4B-Q4_K_M.gguf",
+          "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+        },
+        {
+          "bytes": 11358,
+          "path": "notices/LICENSE-apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "id": "qwen3.5-4b-q4km",
+      "label": "Qwen3.5 4B Q4_K_M",
+      "licenses": [
+        {
+          "decision": "affirmative",
+          "id": "apache-2.0",
+          "licensors": [
+            "Alibaba Cloud / Qwen"
+          ],
+          "record_digest": "4e659f04e0cd1a2bf1f8b21c75b077a3cd21883f79a0ee54ada0cc9d6ccfc7cd",
+          "text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "provider": "kilix-llm",
+      "schema": "kilix.content.asset/v3",
+      "sizes": {
+        "download_bytes": 2740937888,
+        "installed_bytes": 2740949246,
+        "temporary_bytes": 2740949246
+      },
+      "source": {
+        "fetch": [
+          {
+            "path": "Qwen3.5-4B-Q4_K_M.gguf",
+            "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf"
+          }
+        ],
+        "mode": "upstream-files",
+        "provenance": {
+          "original_url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf",
+          "project": "unsloth/Qwen3.5-4B-GGUF",
+          "revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
+        }
+      },
+      "stream": "F104",
+      "version": "e87f176479d0855a907a41277aca2f8ee7a09523"
     }
   ]
 }

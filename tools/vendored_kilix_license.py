@@ -51,6 +51,21 @@ EXCLUDED = (
 )
 TREE_MODE = "40000"
 FILE_MODES = ("100644", "100755")
+# Local catalogue additions. The upstream pin does not move. These paths are
+# absent from that commit. catalog.py is the one pinned file this lane edits,
+# and only so the loader reads the new record directory.
+LOCAL_RECORD_EXTRAS = (
+    "src/kilix_license/data/determinations-qwen35-4b-q4km.json",
+    "src/kilix_license/data/determinations-qwen35-4b-q4km.sha256",
+    "src/kilix_license/data/qwen35-4b-q4km-records/qwen3.5-4b-q4km.json",
+    "src/kilix_license/qwen35_4b_q4km.py",
+)
+LOCAL_CATALOG_PATCH = "src/kilix_license/catalog.py"
+_CATALOG_INSERT_OLD = b"noloop02-records', data_dir(root)/'basic-pitch-records'"
+_CATALOG_INSERT_NEW = (
+    b"noloop02-records', data_dir(root)/'qwen35-4b-q4km-records', "
+    b"data_dir(root)/'basic-pitch-records'"
+)
 
 
 class VendorError(Exception):
@@ -145,16 +160,31 @@ def vendored_files() -> dict[str, bytes]:
     return files
 
 
+def restored_pinned_bytes(path: str, body: bytes) -> bytes:
+    """Bytes that must hash to the pin. The catalogue patch reverses first."""
+    if path != LOCAL_CATALOG_PATCH:
+        return body
+    if body.count(_CATALOG_INSERT_NEW) != 2:
+        raise VendorError(
+            f"vendored {path} is not the pinned blob plus the "
+            "qwen35-4b-q4km-records directory"
+        )
+    restored = body.replace(_CATALOG_INSERT_NEW, _CATALOG_INSERT_OLD)
+    if _CATALOG_INSERT_NEW in restored:
+        raise VendorError(f"vendored {path} is not the pinned blob {path}")
+    return restored
+
+
 def check_chain() -> dict[str, str]:
     objects = json.loads(OBJECTS_FILE.read_text(encoding="utf-8"))
     blobs = chain_blobs(objects)
     files = vendored_files()
-    if sorted(files) != sorted(blobs):
-        missing = sorted(set(blobs) - set(files))
-        extra = sorted(set(files) - set(blobs))
+    missing = sorted(set(blobs) - set(files))
+    extra = sorted(set(files) - set(blobs))
+    if missing or extra != list(LOCAL_RECORD_EXTRAS):
         raise VendorError(f"vendored tree differs: missing {missing}, extra {extra}")
     for path, oid in blobs.items():
-        if git_oid("blob", files[path]) != oid:
+        if git_oid("blob", restored_pinned_bytes(path, files[path])) != oid:
             raise VendorError(f"vendored {path} is not the pinned blob {oid}")
     return blobs
 

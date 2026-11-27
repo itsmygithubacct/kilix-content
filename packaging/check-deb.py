@@ -16,10 +16,13 @@ def main() -> None:
     if len(sys.argv) != 2:
         fail("usage: check-deb.py DEB")
     deb = Path(sys.argv[1])
+    changelog = Path(__file__).resolve().parents[1] / "debian/changelog"
+    version = subprocess.check_output(
+        ["dpkg-parsechangelog", "-l", str(changelog), "-S", "Version"], text=True).strip()
     fields = subprocess.run(
         ["dpkg-deb", "-f", str(deb), "Package", "Version", "Architecture"],
         check=True, capture_output=True, text=True).stdout
-    for needle in ("Package: kilix-content\n", "Version: 0.4.0+packaging1\n", "Architecture: all\n"):
+    for needle in ("Package: kilix-content\n", f"Version: {version}\n", "Architecture: all\n"):
         if needle not in fields:
             fail(f"unexpected fields:\n{fields}")
     with tempfile.TemporaryDirectory(prefix="kilix-content-deb.") as raw:

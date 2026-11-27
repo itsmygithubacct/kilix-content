@@ -1349,6 +1349,35 @@ class AssetSpec:
             file_paths = {item.path for item in files if not item.path.startswith("notices/")}
             if blob_paths != file_paths:
                 raise CatalogError(f"{asset_id}.source.blobs paths must match files")
+        if asset_id == "qwen3.5-4b-q4km":
+            weight = next((item for item in files if item.path == "Qwen3.5-4B-Q4_K_M.gguf"), None)
+            notice = next((item for item in files if item.path == "notices/LICENSE-apache-2.0.txt"), None)
+            pinned_url = (
+                "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/"
+                "e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf"
+            )
+            if not (
+                provider == "kilix-llm"
+                and consumer_schema == "kilix.llm.models/v1"
+                and source_mode == "upstream-files"
+                and provenance_project == "unsloth/Qwen3.5-4B-GGUF"
+                and provenance_revision == "e87f176479d0855a907a41277aca2f8ee7a09523"
+                and version == "e87f176479d0855a907a41277aca2f8ee7a09523"
+                and provenance_url == pinned_url
+                and download_bytes == 2_740_937_888
+                and weight is not None
+                and weight.bytes == 2_740_937_888
+                and weight.sha256 == "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+                and notice is not None
+                and notice.sha256 == "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+                and licenses
+                and licenses[0].license_id == "apache-2.0"
+                and licenses[0].text_sha256 == notice.sha256
+                and fetch
+                and fetch[0].path == weight.path
+                and fetch[0].url == pinned_url
+            ):
+                raise CatalogError("qwen3.5-4b-q4km upstream pin mismatch")
         return cls(
             asset_id=asset_id,
             label=label,
