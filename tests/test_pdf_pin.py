@@ -8,7 +8,7 @@ from kilix_content import verified_packaged_catalog
 class PDFPinTests(unittest.TestCase):
     def test_reviewed_consumers_and_unchanged_model_assets(self):
         catalog=verified_packaged_catalog()
-        self.assertEqual(catalog.require('kilix-pdf-conversion').ref,'45e1bab4b2dfebb6c705731168f00c6285def90d')
+        self.assertEqual(catalog.require('kilix-pdf-conversion').ref,'06d23487aaa71260f08bee40b619844c9e0b3845')
         self.assertEqual(catalog.require('kilix-help-llm').ref,'4abc52e9236899a05738807d32a3431270b6a3c2')
         self.assertEqual(catalog.require('kilix-needle').ref,'35254d40869b41b61bf55faa0de39beedfe1965e')
         root=Path(__file__).resolve().parents[1]

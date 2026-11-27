@@ -1314,7 +1314,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-pdf-conversion",
-        "ref": "45e1bab4b2dfebb6c705731168f00c6285def90d"
+        "ref": "06d23487aaa71260f08bee40b619844c9e0b3845"
       },
       "binary": "kilix-pdf",
       "build": [
