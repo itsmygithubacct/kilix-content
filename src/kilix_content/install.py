@@ -1811,10 +1811,8 @@ class Installer:
                     os.unlink(owner_path)
                 except OSError:
                     pass
-                try:
-                    os.unlink(lock_path)
-                except OSError:
-                    pass
+                # Keep the inode stable for processes opening the lock while
+                # an install or removal releases it.
                 os.close(descriptor)
             return  # pragma: no cover
 
@@ -1927,6 +1925,68 @@ class Installer:
                 "installed asset failed final verification and could not be "
                 f"withdrawn: {destination}"
             ) from exc
+
+    def remove_asset(self, spec: AssetSpec) -> str:
+        """Remove one exact, user-owned catalog selection under the asset lock."""
+        uid = os.geteuid()
+        if uid == 0:
+            raise InstallError("asset removal must run as the installing user")
+        destination = self.asset_destination(spec)
+        parent = os.path.dirname(destination)
+        for directory in (self.root, parent):
+            info = os.stat(directory, follow_symlinks=False)
+            if not stat.S_ISDIR(info.st_mode) or info.st_uid != uid:
+                raise InstallError("asset removal needs a user-owned Content store")
+        deadline = (None if self.command_timeout is None
+                    else time.monotonic() + self.command_timeout)
+        with self._asset_lock(spec, parent, deadline=deadline):
+            info = os.stat(destination, follow_symlinks=False)
+            if (not stat.S_ISDIR(info.st_mode) or info.st_uid != uid
+                    or info.st_dev != os.stat(parent).st_dev):
+                raise InstallError("asset selection is not a user-owned directory on the store filesystem")
+
+            # An install can share regular files with other deliveries. Removing
+            # this directory unlinks only its names. Refuse unexpected entries,
+            # symlinks and device boundaries before moving any part of the tree.
+            expected = {item.path for item in spec.files}
+            expected_dirs = set()
+            for relative in expected:
+                directory = os.path.dirname(relative)
+                while directory:
+                    expected_dirs.add(directory)
+                    directory = os.path.dirname(directory)
+            found = set()
+            for directory, dirs, files, fd in os.fwalk(destination):
+                for name in dirs + files:
+                    entry = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                    relative = os.path.relpath(os.path.join(directory, name), destination)
+                    if entry.st_dev != info.st_dev or entry.st_uid != uid:
+                        raise InstallError(f"asset contains an unmanaged entry: {relative}")
+                    if relative in expected_dirs and stat.S_ISDIR(entry.st_mode):
+                        continue
+                    if relative not in expected or not stat.S_ISREG(entry.st_mode):
+                        raise InstallError(f"asset contains an unexpected entry: {relative}")
+                    found.add(relative)
+            if found != expected or self._asset_integrity_ready(spec) is None:
+                raise InstallError("asset selection does not match its catalog manifest")
+
+            # Detach the verified selection before unlinking it. An error during
+            # cleanup leaves a private directory and no half-removed selection.
+            if not shutil.rmtree.avoids_symlink_attacks:
+                raise InstallError("asset removal requires descriptor-based directory cleanup")
+            stage = tempfile.mkdtemp(prefix=".asset-remove-", dir=parent)
+            try:
+                if not os.path.samestat(info, os.stat(destination, follow_symlinks=False)):
+                    raise InstallError("asset selection changed before removal")
+                os.rename(destination, os.path.join(stage, "selection"))
+            except (OSError, InstallError):
+                os.rmdir(stage)
+                raise
+            try:
+                shutil.rmtree(stage)
+            except OSError as exc:
+                raise InstallError(f"selection detached but cleanup failed: {stage}") from exc
+        return destination
 
     def ensure_upstream_asset(
         self,

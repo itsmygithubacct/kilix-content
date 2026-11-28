@@ -27,6 +27,7 @@ for the standalone evidence run `lo` DOWN with no routes.
 
 from __future__ import annotations
 
+from dataclasses import replace
 import io
 import json
 import os
@@ -234,6 +235,65 @@ class SuppliedInstallTests(unittest.TestCase):
         after = self.audit.read_text() if self.audit.exists() else ""
         self.assertTrue(after.startswith(before))
         return [line for line in after[len(before):].splitlines() if line]
+
+    def test_removal_preserves_receipt_and_earlier_selection(self) -> None:
+        old, old_payloads = self.files_asset("vosk-fixture", b"old")
+        current, payloads = self.files_asset("vosk-fixture", b"current")
+        old = replace(old, storage="versioned")
+        current = replace(current, storage="versioned")
+        for spec, files in ((old, old_payloads), (current, payloads)):
+            self.authorize(spec)
+            self.installer.ensure_supplied_asset(
+                spec, supplied=self.supply(spec.install_name, files),
+                store=self.store, records=self.records, notices=self.texts,
+            )
+        installed = Path(self.installer.asset_destination(current))
+        outside = self.scratch / "retained-weight"
+        os.link(installed / "model.bin", outside)
+        receipt = self.store.lookup(current.licenses[0].record_digest, current.manifest_digest)
+
+        self.assertEqual(self.installer.remove_asset(current), str(installed))
+        self.assertFalse(installed.exists())
+        self.assertEqual((Path(self.installer.asset_destination(old)) / "model.bin").read_bytes(),
+                         old_payloads["model.bin"])
+        self.assertEqual(outside.read_bytes(), payloads["model.bin"])
+        self.assertEqual(self.store.lookup(current.licenses[0].record_digest, current.manifest_digest),
+                         receipt)
+        self.installer.ensure_supplied_asset(
+            current, supplied=self.supply("reinstall", payloads),
+            store=self.store, records=self.records, notices=self.texts,
+        )
+        self.assertEqual((installed / "model.bin").read_bytes(), payloads["model.bin"])
+
+    def test_removal_refuses_changed_or_unexpected_files(self) -> None:
+        spec, payloads = self.files_asset("vosk-fixture")
+        self.authorize(spec)
+        self.installer.ensure_supplied_asset(
+            spec, supplied=self.supply("supplied", payloads),
+            store=self.store, records=self.records, notices=self.texts,
+        )
+        installed = Path(self.installer.asset_destination(spec))
+        extra = installed / "user-notes"
+        extra.write_text("Keep this")
+        with self.assertRaisesRegex(InstallError, "unexpected entry"):
+            self.installer.remove_asset(spec)
+        self.assertEqual(extra.read_text(), "Keep this")
+        extra.unlink()
+        outside = self.scratch / "keep-outside"
+        outside.mkdir()
+        notice_dir = installed / "notices"
+        notice_dir.rename(outside / "real-notices")
+        notice_dir.symlink_to(outside / "real-notices", target_is_directory=True)
+        with self.assertRaisesRegex(InstallError, "unexpected entry"):
+            self.installer.remove_asset(spec)
+        self.assertTrue((outside / "real-notices").is_dir())
+        notice_dir.unlink()
+        (outside / "real-notices").rename(notice_dir)
+        weight = installed / "model.bin"
+        weight.write_bytes(b"changed")
+        with self.assertRaisesRegex(InstallError, "catalog manifest"):
+            self.installer.remove_asset(spec)
+        self.assertEqual(weight.read_bytes(), b"changed")
 
     def test_a_supplied_install_makes_no_network_request_at_all(self) -> None:
         """Zero hooked socket events, not merely zero fetches -- with a control.
