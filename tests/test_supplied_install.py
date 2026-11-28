@@ -975,6 +975,31 @@ class SuppliedInstallTests(unittest.TestCase):
                     if ord(char) < 0x20 or 0x7F <= ord(char) < 0xA0:
                         self.assertNotIn(char, message)
 
+    def test_a_supplied_path_with_a_direction_override_is_refused_before_consent(self) -> None:
+        spec, _payloads = self.files_asset()
+        supplied = str(self.scratch / "model\u202e-named")
+        screen = io.BytesIO()
+        receipts_before = sorted(self.store.root.glob("*.json"))
+        with self.assertRaisesRegex(InstallError, r"U\+202E RIGHT-TO-LEFT OVERRIDE") as raised:
+            install_with_agreement(
+                spec,
+                installer=self.installer,
+                store=self.store,
+                records=self.records,
+                texts=self.texts,
+                typed_text=typed_agreement_line(self.record),
+                screen=screen,
+                supplied=supplied,
+            )
+        message = str(raised.exception)
+        self.assertIn(repr(supplied), message)
+        self.assertNotIn("\u202e", message)
+        self.assertEqual(screen.getvalue(), b"")
+        self.assertEqual(sorted(self.store.root.glob("*.json")), receipts_before)
+        self.assertFalse(Path(self.installer.asset_destination(spec)).exists())
+        shown = self.screen_for(spec, "/supplied/\u0646\u0645\u0648\u0630\u062c")
+        self.assertIn("supplied: /supplied/\u0646\u0645\u0648\u0630\u062c\n".encode(), shown)
+
     def test_exactly_c0_del_and_c1_are_refused_in_the_supplied_path(self) -> None:
         """Every code point below U+00A0, decided one by one, plus the neighbours."""
         spec, _payloads = self.files_asset()

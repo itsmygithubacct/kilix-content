@@ -29,7 +29,7 @@ _PATH_CONTROLS = frozenset((*range(0x00, 0x20), 0x7F, *range(0x80, 0xA0)))
 
 
 def supplied_path_for_screen(supplied: str | os.PathLike[str]) -> str:
-    """The `supplied:` header value, refused if it carries a terminal control.
+    """The `supplied:` header value, refused for controls that misstate the path.
 
     The supplied directory's path is operator input, and it is printed on the
     **consent screen**. A carriage return there overwrites what the reader has
@@ -59,6 +59,11 @@ def supplied_path_for_screen(supplied: str | os.PathLike[str]) -> str:
             "supplied directory path contains terminal control characters "
             f"({', '.join(f'U+{point:04X}' for point in found)}); "
             f"rename it and try again: {shown!r}"
+        )
+    if "\u202e" in shown:
+        raise InstallError(
+            "supplied directory path contains U+202E RIGHT-TO-LEFT OVERRIDE, "
+            f"which can change how the directory name is displayed. Rename it and try again: {shown!r}"
         )
     return shown
 
