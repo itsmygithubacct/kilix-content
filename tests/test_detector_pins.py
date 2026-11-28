@@ -29,6 +29,8 @@ class DetectorPins(unittest.TestCase):
         for entry in before['content']:
             if entry['id'] in pins:
                 entry['source']['ref'] = pins[entry['id']]
+            elif entry['id'] == 'kilix-pdf':
+                entry['source']['ref'] = '32dde4f57328b3b7c12330246e346e4150c8fee1'
             elif entry['id'] == 'kilix-pdf-conversion':
                 entry['source']['ref'] = '06d23487aaa71260f08bee40b619844c9e0b3845'
             elif entry['id'] == 'kilix-help-llm':

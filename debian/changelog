@@ -1,3 +1,9 @@
+kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1) UNRELEASED; urgency=medium
+
+  * Select the PDF viewer that renders graphics in tmux splits.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Sat, 28 Nov 2026 12:28:31 -0000
+
 kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1) UNRELEASED; urgency=medium
 
   * Record supplied-model provenance and protect its consent-screen path.
