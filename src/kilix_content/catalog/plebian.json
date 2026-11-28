@@ -1377,7 +1377,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-nvr",
-        "ref": "e68b5d144cdff3330bc0f29ee5bc6e96649a26ae"
+        "ref": "4da24b446091b52eaa9eb4b7568ce97e5b4ed715"
       },
       "binary": "build/kilix-nvr",
       "build": [
@@ -1401,7 +1401,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-object-detect",
-        "ref": "ba5385890bbc5612adee3c42375cba106c97b78e"
+        "ref": "aea80723ff7cf667de567d833c306500d78ba735"
       },
       "binary": "build/kilix-look",
       "build": [
