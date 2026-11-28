@@ -52,6 +52,13 @@ from another machine can be handed over unchanged. For an archive-sourced
 asset that is the extracted archive root; for a converted asset it is the
 conversion's output.
 
+A successful supplied acquisition records its directory in a private JSON file
+beside the installed asset directory. The filename is available from
+`Installer.supplied_provenance_path(spec)`. The record identifies the asset and
+exact manifest and stays available as the last supplied acquisition after
+removal. Reusing already installed files leaves the record alone. The licence
+receipt and the asset's immutable file manifest keep their existing formats.
+
 This path makes **no network request of any kind**: no fetch, no name lookup,
 no connection. Nothing else about it is different. The licence screen, the
 typed agreement, the receipt and the coverage check are the same code the

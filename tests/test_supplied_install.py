@@ -33,9 +33,11 @@ import json
 import os
 import shutil
 import socket
+import stat
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from kilix_license.agreement import capture_agreement, typed_agreement_line
 from kilix_license.catalog import load_determined_records, load_determined_texts
@@ -348,6 +350,54 @@ class SuppliedInstallTests(unittest.TestCase):
             pass
         finally:
             handle.close()
+
+    def test_provenance_names_only_the_directory_actually_read(self) -> None:
+        spec, payloads = self.files_asset()
+        provided = self.supply("first", payloads)
+        other = self.supply("other", payloads)
+        self.authorize(spec)
+        receipts = {file.name: file.read_bytes() for file in self.store.root.glob("*.json")}
+        provenance = Path(self.installer.supplied_provenance_path(spec))
+        self.assertFalse(provenance.exists())
+
+        options = {"store": self.store, "records": self.records, "notices": self.texts}
+        paths = self.installer.ensure_supplied_asset(spec, supplied=provided, **options)
+        record = provenance.read_bytes()
+        self.assertEqual(json.loads(record), {
+            "schema": "kilix.models.supplied-provenance/v1",
+            "asset_id": spec.asset_id,
+            "manifest_digest": spec.manifest_digest,
+            "supplied_directory": str(provided),
+            "download": "none",
+        })
+        self.assertEqual(stat.S_IMODE(provenance.stat().st_mode), 0o600)
+        self.assertEqual(self.installer.ensure_supplied_asset(spec, supplied=other, **options), paths)
+        self.assertEqual(provenance.read_bytes(), record)
+        self.assertEqual({file.name: file.read_bytes() for file in self.store.root.glob("*.json")}, receipts)
+        self.installer.remove_asset(spec)
+        self.assertEqual(provenance.read_bytes(), record)
+
+    def test_a_provenance_publish_failure_withdraws_the_new_selection(self) -> None:
+        spec, payloads = self.files_asset()
+        supplied = self.supply("first", payloads)
+        self.authorize(spec)
+        provenance = self.installer.supplied_provenance_path(spec)
+        options = {"store": self.store, "records": self.records, "notices": self.texts}
+        real_replace = os.replace
+
+        def fail_provenance(source, destination):
+            if os.fspath(destination) == provenance:
+                raise OSError("test publication failure")
+            return real_replace(source, destination)
+
+        with patch("kilix_content.install.os.replace", side_effect=fail_provenance):
+            with self.assertRaisesRegex(InstallError, "could not record the supplied model directory"):
+                self.installer.ensure_supplied_asset(spec, supplied=supplied, **options)
+        self.assertFalse(Path(provenance).exists())
+        self.assertFalse(Path(self.installer.asset_destination(spec)).exists())
+
+        self.installer.ensure_supplied_asset(spec, supplied=supplied, **options)
+        self.assertEqual(json.loads(Path(provenance).read_text())["supplied_directory"], str(supplied))
 
     def test_the_whole_first_use_flow_is_silent_on_the_network(self) -> None:
         """The screen, the agreement, the receipt and the install together."""

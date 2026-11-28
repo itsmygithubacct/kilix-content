@@ -1298,6 +1298,13 @@ class Installer:
             raise InstallError(f"asset id is not a safe path component: {asset_id!r}")
         return destination
 
+    def supplied_provenance_path(self, spec: AssetSpec) -> str:
+        """The private record of the last successful supplied acquisition."""
+        parent = os.path.dirname(self.asset_destination(spec))
+        binding = f"{spec.asset_id}\0{spec.manifest_digest}".encode()
+        digest = hashlib.sha256(binding).hexdigest()
+        return os.path.join(parent, f".supplied-provenance-{digest}.json")
+
     def earlier_deliveries(self, spec: AssetSpec) -> list[str]:
         """Installed earlier deliveries of a versioned asset, newest first.
 
@@ -1829,6 +1836,7 @@ class Installer:
         progress: Callable[[Progress], None] | None,
         installed_by_other: list[bool] | None,
         covered_message: str,
+        supplied_directory: str | None = None,
     ) -> tuple[str, ...]:
         """Licence, lock, stage, verify, select -- whatever produced the bytes.
 
@@ -1881,6 +1889,22 @@ class Installer:
                 output = populate(stage)
                 if self._verify_asset_directory(spec, output) is None:
                     raise InstallError("staged asset tree does not match its manifest")
+                provenance = None
+                if supplied_directory is not None:
+                    with tempfile.NamedTemporaryFile(
+                        mode="w", encoding="utf-8", dir=stage, delete=False
+                    ) as record:
+                        json.dump({
+                            "schema": "kilix.models.supplied-provenance/v1",
+                            "asset_id": spec.asset_id,
+                            "manifest_digest": spec.manifest_digest,
+                            "supplied_directory": supplied_directory,
+                            "download": "none",
+                        }, record, sort_keys=True)
+                        record.write("\n")
+                        record.flush()
+                        os.fsync(record.fileno())
+                        provenance = record.name, self.supplied_provenance_path(spec)
                 require_license(asset, records=records, store=store)
                 self._replace_stage(output, destination)
                 # Still under the lock, so the tree at `destination` is the one
@@ -1890,6 +1914,12 @@ class Installer:
                 if selected is None:
                     self._withdraw_selection(destination)
                     raise InstallError("installed asset failed final verification")
+                if provenance is not None:
+                    try:
+                        os.replace(*provenance)
+                    except OSError as error:
+                        self._withdraw_selection(destination)
+                        raise InstallError("could not record the supplied model directory") from error
             except (InstallError, DownloadError):
                 raise
             except (OSError, tarfile.TarError, zipfile.BadZipFile, RuntimeError) as exc:
@@ -2061,10 +2091,11 @@ class Installer:
         the converter's own gate binds the same record and manifest digests
         this call requires, so nothing is skipped by supplying them.
         """
+        source = os.path.abspath(os.fsdecode(supplied))
         return self._select_asset(
             spec,
             lambda stage: self._populate_supplied_asset(
-                spec, stage, report, notices, supplied=supplied
+                spec, stage, report, notices, supplied=source
             ),
             store=store,
             records=records,
@@ -2074,6 +2105,7 @@ class Installer:
             progress=progress,
             installed_by_other=installed_by_other,
             covered_message="Installed by another process; nothing was read",
+            supplied_directory=source,
         )
 
     def ensure_asset(
