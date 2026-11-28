@@ -1977,7 +1977,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-help-llm",
-        "ref": "4abc52e9236899a05738807d32a3431270b6a3c2"
+        "ref": "fff647d0b0ac7e419a46fb2be2e47b1b52bfee04"
       },
       "binary": "kilix-help-llm",
       "build": [

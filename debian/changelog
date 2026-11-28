@@ -1,3 +1,9 @@
+kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1) UNRELEASED; urgency=medium
+
+  * Select the prepared Help corpus for Plebian-OS 0.2.4.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Sat, 28 Nov 2026 07:29:38 +0000
+
 kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1) UNRELEASED; urgency=medium
 
   * Select the Camera Recorder and Image Analyzer with the updated YAMNet provider.
