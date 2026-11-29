@@ -1377,7 +1377,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-nvr",
-        "ref": "4da24b446091b52eaa9eb4b7568ce97e5b4ed715"
+        "ref": "c9b5c0cc27d377c06e29dbd9405b219e7a19e6f9"
       },
       "binary": "build/kilix-nvr",
       "build": [

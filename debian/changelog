@@ -1,3 +1,9 @@
+kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1) UNRELEASED; urgency=medium
+
+  * Select the Camera Recorder with Frigate parity, the YAMNet provider and the optional Coral installer.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Sun, 29 Nov 2026 02:32:52 -0800
+
 kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1) UNRELEASED; urgency=medium
 
   * Select the PDF viewer that renders graphics in tmux splits.
