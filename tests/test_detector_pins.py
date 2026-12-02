@@ -72,6 +72,11 @@ class DetectorPins(unittest.TestCase):
             'git', 'show', '015646718850a99ffa24476ebc723706cb907f30:src/kilix_content/catalog/plebian.json'],
             cwd=root))
         expected_games = [row for row in games_release['content'] if row['kind'] == 'game']
+        for row in expected_games:
+            if row['id'] == 'kilix-land':
+                # Kilix Land 8b28756 repins Plant Grower to its rewritten
+                # history (same tree as the former d9c9917 gitlink).
+                row['source']['ref'] = '8b2875678b1afec0f0ad74662993d2549912ecfc'
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']
