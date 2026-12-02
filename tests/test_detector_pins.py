@@ -66,17 +66,15 @@ class DetectorPins(unittest.TestCase):
         for package in before['packages']:
             if package['id'] == 'kilix-tui-utils':
                 package['source']['ref'] = 'ddfff2e85b156abcb14ae6d76c1ab7736ce5be24'
-        # 2026-11-23: the twelve kilix-games entries move from 668faac to
-        # 6d08a74 (Chess Bash review, SDK with the run-based convex fill).
-        # Only their ref changes.
-        games = [entry for entry in before['content']
-                 if entry.get('source', {}).get('repository') ==
-                 'https://github.com/itsmygithubacct/kilix-games']
-        self.assertEqual(len(games), 12)
-        for entry in games:
-            self.assertEqual(entry['source']['ref'],
-                             '668faacf17a84ed74f6fd1c2fa417d19574e3327')
-            entry['source']['ref'] = '6d08a74fa6e0496a842944151d514d05139eff94'
+        # The reviewed 0.2.4 game release changes pins, titles and recipes
+        # and adds seven editions. Check those rows against that release.
+        games_release = json.loads(subprocess.check_output([
+            'git', 'show', '015646718850a99ffa24476ebc723706cb907f30:src/kilix_content/catalog/plebian.json'],
+            cwd=root))
+        expected_games = [row for row in games_release['content'] if row['kind'] == 'game']
+        self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
+        for document in (before, after):
+            document['content'] = [row for row in document['content'] if row['kind'] != 'game']
         # 2026-11-10: Todo and Scheduled Tasks are added for 0.2.4. They are
         # new entries and change no existing one. Outline passes --cells
         # because tui is another name for gui on these two programs.
