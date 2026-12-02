@@ -58,11 +58,11 @@
       "label": "Bashed Earth",
       "kind": "game",
       "icon": "tank",
-      "description": "A deterministic terminal artillery game with a trained neural gunner to face or watch.",
+      "description": "Trade artillery fire across six worlds where shells carve craters, rain fills lakes and lava hardens into glass.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "bashed-earth/bashed-earth",
       "build": [
@@ -83,14 +83,14 @@
     },
     {
       "id": "kilix-jpak",
-      "label": "Kilix JPAK",
+      "label": "Kilix JPAK: Deep Salvage",
       "kind": "game",
       "icon": "kilix-jpak",
-      "description": "A one-hundred-vault action-puzzle game.",
+      "description": "Jetpack through four derelict station worlds, recover relics to open secret vaults and face each world's guardian.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "kilix-jpak/kilix-jpak",
       "build": [
@@ -114,11 +114,11 @@
       "label": "Kilix Rancher",
       "kind": "game",
       "icon": "rancher",
-      "description": "Raise a fire-kitten and compete in real-time arena battles.",
+      "description": "Raise a fire-kitten, train it in skill drills and battle through six festival leagues before its kit inherits the ranch.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "kilix-rancher/kilix-rancher",
       "build": [
@@ -142,11 +142,11 @@
       "label": "Kilix Pong",
       "kind": "game",
       "icon": "pong",
-      "description": "A one-player or local two-player paddle-ball game with match options and a trained neural opponent.",
+      "description": "Put spin on a rising-speed rally against a friend, a CPU, a trained neural paddle or a local decision model.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "kilix-pong/kilix-pong",
       "build": [
@@ -170,11 +170,11 @@
       "label": "Solitaire TUI",
       "kind": "game",
       "icon": "cards",
-      "description": "Klondike solitaire in the terminal, with mouse play, auto-place and a neural hint and auto-play.",
+      "description": "Play draw-one or draw-three Klondike in a curses terminal with mouse play, hints, undo and a neural player.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "solitaire-tui/bin/solitaire-tui",
       "dependency_hint": "needs Python 3",
@@ -183,18 +183,24 @@
       ],
       "launch": {
         "mode": "terminal"
-      }
+      },
+      "build": [
+        "make",
+        "-C",
+        "solitaire-tui",
+        "all"
+      ]
     },
     {
       "id": "tictactoe-tui",
       "label": "Tic-Tac-Toe",
       "kind": "game",
       "icon": "games",
-      "description": "Tic-tac-toe in the terminal you start it from, against a trained neural opponent or a friend.",
+      "description": "Play classic tic-tac-toe on an ANSI board with mouse controls and a trained neural opponent.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "tictactoe-tui/tictactoe-tui",
       "build": [
@@ -216,11 +222,11 @@
       "label": "Pleb Tower",
       "kind": "game",
       "icon": "games",
-      "description": "Defend Maple Loop and Rail Yard against the Array, then switch sides in a second tower-defense campaign.",
+      "description": "Build roadside defenses across four districts, then switch sides and defend the same roads in reverse.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/pleb-tower",
-        "ref": "9e4595ee1dee699efeb9668b7d96d6ce6cda40da"
+        "ref": "6fb9a9dbdd4713db1809da8ee0759a985cc0dff2"
       },
       "binary": "pleb-tower",
       "build": [
@@ -244,11 +250,11 @@
       "label": "Kilix Lights",
       "kind": "game",
       "icon": "lights",
-      "description": "A full-color Lights Out puzzle in a retro electrical workshop.",
+      "description": "Switch off every light in 50 campaign puzzles across five differently wired rooms, or try daily and timed challenges.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "kilix-lights/bin/kilix-lights",
       "build": [
@@ -270,14 +276,14 @@
     },
     {
       "id": "super-kilix",
-      "label": "Super Kilix",
+      "label": "Super Kilix · The Driftway",
       "kind": "game",
       "icon": "super-kilix",
-      "description": "An original side-scrolling platformer starring Kilix.",
+      "description": "Run, air-brake, and collect flight pins across 32 platforming vaults in the Driftway’s eight machine districts.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/super-kilix",
-        "ref": "e47f6687fd3056faf4b3fa10d2a21c45de9c60ff"
+        "ref": "48149c181218b5d73bc98a710bfefa6a69fedd70"
       },
       "binary": "super-kilix",
       "build": [
@@ -299,11 +305,11 @@
       "label": "Joustix",
       "kind": "game",
       "icon": "joustix",
-      "description": "A flying-joust arcade game with a trained neural rider you can watch or take over from.",
+      "description": "Ride a sailwing moth through twelve stops on the Basalt Circuit in solo, co-op or versus aerial jousts.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "joustix/joustix",
       "build": [
@@ -327,11 +333,11 @@
       "label": "Chess Bash",
       "kind": "game",
       "icon": "chess-bash",
-      "description": "Animated isometric chess with local audio.",
+      "description": "Command an isometric chess army in animated duels, challenge six campaign generals or solve mating puzzles.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "chess-bash/chess-bash",
       "build": [
@@ -355,11 +361,11 @@
       "label": "Kilix Fishtank",
       "kind": "game",
       "icon": "fishtank",
-      "description": "An arcade-style virtual aquarium.",
+      "description": "Feed eight reef species on timed dives, then decorate your home aquarium and fish from a boat.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "kilix-fishtank/kilix-fishtank",
       "build": [
@@ -384,11 +390,11 @@
       "label": "Kilix Lander",
       "kind": "game",
       "icon": "lander",
-      "description": "A Kitty-graphics lunar lander with a trained neural pilot you can watch or take over from.",
+      "description": "Budget fuel and thrust across six landing sites to deliver freight and lift rescue crews back to orbit.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "kilix-lander/terminal-lander",
       "build": [
@@ -412,11 +418,11 @@
       "label": "Kilix Brokeout",
       "kind": "game",
       "icon": "brokeout",
-      "description": "A Kitty-graphics brick breaker with a trained neural player you can watch or take over from.",
+      "description": "Break bricks and catch power-ups across 24 campaign levels, endless waves or a timed rush.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "6d08a74fa6e0496a842944151d514d05139eff94"
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
       },
       "binary": "kilix-brokeout/kitty-brokeout",
       "build": [
@@ -440,11 +446,11 @@
       "label": "Kilix Land",
       "kind": "game",
       "icon": "kilix-land",
-      "description": "A cross-game conversation room and training range for the Kilix cast.",
+      "description": "Meet heroes from four Kilix games, take on their range trials, and tend a persistent conservatory plant.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-land",
-        "ref": "710d73ef7d6a2c22218df3ef1644d6032a22d696"
+        "ref": "d23845590a7c18de5a56cac90a238d2bbfaa6c10"
       },
       "binary": "kilix-land",
       "build": [
@@ -452,6 +458,199 @@
         "all"
       ],
       "dependency_hint": "needs a C compiler, make, zlib, libm, and pthreads",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "kilix-minesweeper",
+      "label": "Kilix Minesweeper",
+      "kind": "game",
+      "icon": "games",
+      "description": "Chart safe waters at Tideglass Station with numbered clues, optional no-guess boards and a daily survey.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/kilix-games",
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+      },
+      "binary": "kilix-minesweeper/kilix-minesweeper",
+      "build": [
+        "make",
+        "-C",
+        "kilix-minesweeper",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, Python 3, pkg-config, Cairo, and zlib",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "kilix-solitaire",
+      "label": "Kilix Solitaire",
+      "kind": "game",
+      "icon": "cards",
+      "description": "Drag painted cards through Klondike, Spider, FreeCell, Pyramid and TriPeaks with animated deals, hints and undo.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/kilix-games",
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+      },
+      "binary": "solitaire-tui/kilix-solitaire",
+      "build": [
+        "make",
+        "-C",
+        "solitaire-tui",
+        "graphical"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, pkg-config, and zlib",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "tictactoe-gfx",
+      "label": "Tic-Tac-Toe (graphical)",
+      "kind": "game",
+      "icon": "games",
+      "description": "Light 25 garden lanterns by beating five opponents at classic, ultimate, squares, gravity and five in a row.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/kilix-games",
+        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+      },
+      "binary": "tictactoe-tui/tictactoe-gfx",
+      "build": [
+        "make",
+        "-C",
+        "tictactoe-tui",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, pkg-config, and zlib",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "kilix-billiards",
+      "label": "Kilix Billiards",
+      "kind": "game",
+      "icon": "games",
+      "description": "Play 3D eight-ball and nine-ball against the computer or a friend, or line up a dozen trick shots.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/kilix-billiards",
+        "ref": "ed45fcfa77fe9957a7f481925970fb443b61b616"
+      },
+      "binary": "bin/kilix-billiards",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, pkg-config, and zlib",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "kilix-pinball",
+      "label": "Kilix Pinball",
+      "kind": "game",
+      "icon": "games",
+      "description": "Fire the boiler, grind the gears, and trigger multiball on the original Clockwork Cavern pinball table.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/kilix-pinball",
+        "ref": "37707ad1a19c5625f96eece4cd91caad31d3b676"
+      },
+      "binary": "bin/kilix-pinball",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, pkg-config, and zlib",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "kilix-hangman",
+      "label": "Kilix Hangman",
+      "kind": "game",
+      "icon": "games",
+      "description": "Guess the word before Kilix’s last balloon pops in a terminal word game with graphics and text editions.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/kilix-hangman",
+        "ref": "3dfcbc219addf4e5a94f2f3787bd0852b4786a7c"
+      },
+      "binary": "bin/kilix-hangman",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, pkg-config, and zlib",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "screemage-nukem-dingie-gerbils",
+      "label": "Screemage Nukem Dingie Gerbils",
+      "kind": "game",
+      "icon": "games",
+      "description": "Brawl through town as four mutant pet-store gerbils on a mission to save its cheese puffs from Emperor Fluffington.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/screemage-nukem-dingie-gerbils",
+        "ref": "52cdf80694c63da92ba8caf6369d766f9f66eee6"
+      },
+      "binary": "bin/screemage-nukem-dingie-gerbils",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, pkg-config, and zlib",
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
