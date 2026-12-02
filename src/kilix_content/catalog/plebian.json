@@ -450,7 +450,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-land",
-        "ref": "d23845590a7c18de5a56cac90a238d2bbfaa6c10"
+        "ref": "8b2875678b1afec0f0ad74662993d2549912ecfc"
       },
       "binary": "kilix-land",
       "build": [
