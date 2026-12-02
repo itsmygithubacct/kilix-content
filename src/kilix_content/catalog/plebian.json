@@ -661,6 +661,32 @@
       }
     },
     {
+      "id": "legend-of-kilix",
+      "label": "Legend of Kilix",
+      "kind": "game",
+      "icon": "games",
+      "description": "Explore Hearthside and its mirrored Echo layer as a firekitten salvager on a quest to relight five beacons.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/legend-of-kilix",
+        "ref": "e0bc0e41fb8e0e5a9c3547b4197107069299a5cf"
+      },
+      "binary": "legend-of-kilix",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, Python 3, zlib, libm, and pthreads",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
       "id": "kilix-file",
       "label": "File Manager",
       "kind": "app",

@@ -77,6 +77,25 @@ class DetectorPins(unittest.TestCase):
                 # Kilix Land 8b28756 repins Plant Grower to its rewritten
                 # history (same tree as the former d9c9917 gitlink).
                 row['source']['ref'] = '8b2875678b1afec0f0ad74662993d2549912ecfc'
+        # Legend of Kilix e0bc0e4 is added after the release, once public.
+        expected_games.append({
+            'id': 'legend-of-kilix',
+            'label': 'Legend of Kilix',
+            'kind': 'game',
+            'icon': 'games',
+            'description': 'Explore Hearthside and its mirrored Echo layer as a firekitten '
+                           'salvager on a quest to relight five beacons.',
+            'source': {
+                'type': 'git',
+                'repository': 'https://github.com/itsmygithubacct/legend-of-kilix',
+                'ref': 'e0bc0e41fb8e0e5a9c3547b4197107069299a5cf',
+            },
+            'binary': 'legend-of-kilix',
+            'build': ['make', 'all'],
+            'dependency_hint': 'needs a C11 compiler, make, Python 3, zlib, libm, and pthreads',
+            'capabilities': ['kitty-graphics', 'kitty-keyboard', 'audio'],
+            'launch': {'mode': 'terminal'},
+        })
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']
