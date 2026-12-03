@@ -96,6 +96,26 @@ class DetectorPins(unittest.TestCase):
             'capabilities': ['kitty-graphics', 'kitty-keyboard', 'audio'],
             'launch': {'mode': 'terminal'},
         })
+        # Plant Grower 36a46ae, the history WSL already pins, joins the
+        # launcher catalog after the release.
+        expected_games.append({
+            'id': 'pleb-plant-grower',
+            'label': 'Plant Grower',
+            'kind': 'game',
+            'icon': 'games',
+            'description': 'Tend a houseplant on your terminal windowsill and watch it grow on '
+                           'the wall clock, even while you\u2019re away.',
+            'source': {
+                'type': 'git',
+                'repository': 'https://github.com/itsmygithubacct/pleb-plant-grower',
+                'ref': '36a46aef2af5a2fdfcaf8053f8607c8474a379cd',
+            },
+            'binary': 'pleb-plant-grower',
+            'build': ['make', 'all'],
+            'dependency_hint': 'needs a C11 compiler, make, Python 3, zlib, libm, and pthreads',
+            'capabilities': ['kitty-graphics', 'kitty-keyboard', 'kitty-mouse', 'audio'],
+            'launch': {'mode': 'terminal'},
+        })
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']

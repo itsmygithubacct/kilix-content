@@ -233,6 +233,28 @@ class SuppliedFile:
 
 _held_install_locks = threading.local()
 
+_GITHUB = "https://github.com/itsmygithubacct/"
+# Catalog games whose pinned Git source moved to another repository. An
+# installation still checked out from one of these origins was made by an
+# earlier Kilix release from the game's old repository, so it is not refused
+# as a foreign checkout: once the new source is fetched and built, the old
+# tree is moved aside, unchanged, to "<directory>.pre-<release>" (never
+# deleted), and the new tree takes its place. Every value is a repository an
+# earlier packaged catalog pinned for that id (0.2.4 moved them into the
+# kilix-games monorepo). Unknown origins are still refused.
+RETIRED_GIT_ORIGINS: dict[str, tuple[str, tuple[str, ...]]] = {
+    "bashed-earth": ("0.2.4", (_GITHUB + "bashed-earth", _GITHUB + "Bashed-Earth")),
+    "chess-bash": ("0.2.4", (_GITHUB + "chess-bash",)),
+    "joustix": ("0.2.4", (_GITHUB + "joustix",)),
+    "kilix-fishtank": ("0.2.4", (_GITHUB + "kilix-fishtank",)),
+    "kilix-jpak": ("0.2.4", (_GITHUB + "kilix-jpak",)),
+    "kilix-lights": ("0.2.4", (_GITHUB + "kilix-lights",)),
+    "kilix-pong": ("0.2.4", (_GITHUB + "kilix-pong",)),
+    "kilix-rancher": ("0.2.4", (_GITHUB + "kilix-rancher",)),
+    "kitty-brokeout": ("0.2.4", (_GITHUB + "kilix-brokeout", _GITHUB + "kitty-brokeout")),
+    "terminal-lander": ("0.2.4", (_GITHUB + "kilix-lander", _GITHUB + "terminal_lander")),
+}
+
 
 def _acquire_install_lock(lock_path: str) -> int:
     """Open and exclusively lock the live inode at lock_path.
@@ -709,6 +731,7 @@ class Installer:
         *,
         env: dict[str, str] | None = None,
         command_timeout: float | None = 3600.0,
+        retired_origins: dict[str, tuple[str, tuple[str, ...]]] | None = None,
     ):
         try:
             root = os.fspath(root)
@@ -729,6 +752,9 @@ class Installer:
         self.env = dict(os.environ if env is None else env)
         self.command_timeout = (
             None if command_timeout is None else float(command_timeout)
+        )
+        self.retired_origins = dict(
+            RETIRED_GIT_ORIGINS if retired_origins is None else retired_origins
         )
         self._ensure_root()
 
@@ -1075,9 +1101,53 @@ class Installer:
                 f"selected content but could not remove its superseded tree: {stage}"
             ) from exc
 
-    def _existing_git_is_replaceable(self, spec: ContentSpec, destination: str) -> None:
+    def _retired_release(self, spec: ContentSpec, origin: str | None) -> str:
+        """The release that retired ``origin`` for this entry, or ""."""
+        release, origins = self.retired_origins.get(spec.install_id, ("", ()))
+        if (
+            origin
+            and origin != spec.repository
+            and origin in origins
+            and release
+            and all(part.isalnum() for part in release.split("."))
+        ):
+            return release
+        return ""
+
+    def _retire_checkout(self, spec: ContentSpec, destination: str, release: str) -> str:
+        """Move a clean checkout of a retired origin aside, keeping it whole."""
+        # Re-check under the install lock, right before the move: the tree
+        # must still be the same clean, detached checkout of that origin.
+        _require_managed_git_directory(destination)
+        git_env = _git_environment(self.env)
+        _head, detached, dirty = _git_status(destination, git_env)
+        origin = _git_origin(destination, git_env, allow_missing=True)
+        if dirty or not detached or self._retired_release(spec, origin) != release:
+            raise InstallError(
+                f"refusing checkout with an unexpected origin: {destination}"
+            )
+        base = f"{destination}.pre-{release}"
+        aside = base
+        number = 1
+        while os.path.lexists(aside):
+            number += 1
+            aside = f"{base}.{number}"
+        try:
+            os.rename(destination, aside)
+        except OSError as exc:
+            raise InstallError(
+                f"could not move the earlier installation aside: {destination}"
+            ) from exc
+        return aside
+
+    def _existing_git_is_replaceable(self, spec: ContentSpec, destination: str) -> str:
+        """Refuse a destination that must not be replaced.
+
+        Returns the release whose retired origin the existing checkout uses
+        (it is then moved aside after the new build), or "" otherwise.
+        """
         if not os.path.lexists(destination):
-            return
+            return ""
         try:
             _require_managed_git_directory(destination)
         except InstallError as exc:
@@ -1101,20 +1171,26 @@ class Installer:
                 raise InstallError(
                     f"refusing checkout with an unexpected origin: {destination}"
                 )
-            return
+            return ""
         if not detached:
             raise InstallError(f"refusing attached managed checkout: {destination}")
         if origin != spec.repository:
+            # A clean checkout an earlier release made from this game's old
+            # repository is kept, not refused (see RETIRED_GIT_ORIGINS).
+            release = self._retired_release(spec, origin)
+            if release:
+                return release
             raise InstallError(
                 f"refusing checkout with an unexpected origin: {destination}"
             )
         _verify_submodules(destination, git_env)
+        return ""
 
     def _ensure_git(self, spec: ContentSpec, report: Report) -> str:
         if not _valid_git_identity(spec.repository, spec.ref):
             raise InstallError("managed checkout identity is invalid")
         destination = self.destination(spec)
-        self._existing_git_is_replaceable(spec, destination)
+        retired_release = self._existing_git_is_replaceable(spec, destination)
         stage = self._create_stage(spec)
         offline_sibling = ""
         try:
@@ -1181,6 +1257,9 @@ class Installer:
                 self._harden_git_stage(stage)
             except OSError as exc:
                 raise InstallError("could not harden built source permissions") from exc
+            if retired_release and os.path.lexists(destination):
+                aside = self._retire_checkout(spec, destination, retired_release)
+                report(f"kept the earlier installation from its old repository at {aside}")
             self._replace_stage(stage, destination)
             stage = ""
         finally:

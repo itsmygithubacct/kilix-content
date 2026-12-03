@@ -687,6 +687,33 @@
       }
     },
     {
+      "id": "pleb-plant-grower",
+      "label": "Plant Grower",
+      "kind": "game",
+      "icon": "games",
+      "description": "Tend a houseplant on your terminal windowsill and watch it grow on the wall clock, even while you’re away.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/pleb-plant-grower",
+        "ref": "36a46aef2af5a2fdfcaf8053f8607c8474a379cd"
+      },
+      "binary": "pleb-plant-grower",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, Python 3, zlib, libm, and pthreads",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
       "id": "kilix-file",
       "label": "File Manager",
       "kind": "app",
