@@ -62,7 +62,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "bashed-earth/bashed-earth",
       "build": [
@@ -90,7 +90,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "kilix-jpak/kilix-jpak",
       "build": [
@@ -118,7 +118,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "kilix-rancher/kilix-rancher",
       "build": [
@@ -146,7 +146,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "kilix-pong/kilix-pong",
       "build": [
@@ -174,7 +174,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "solitaire-tui/bin/solitaire-tui",
       "dependency_hint": "needs Python 3",
@@ -200,7 +200,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "tictactoe-tui/tictactoe-tui",
       "build": [
@@ -226,7 +226,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/pleb-tower",
-        "ref": "6fb9a9dbdd4713db1809da8ee0759a985cc0dff2"
+        "ref": "0205806e36b312ab6b96674af1993c72f919b9f3"
       },
       "binary": "pleb-tower",
       "build": [
@@ -254,7 +254,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "kilix-lights/bin/kilix-lights",
       "build": [
@@ -283,7 +283,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/super-kilix",
-        "ref": "48149c181218b5d73bc98a710bfefa6a69fedd70"
+        "ref": "242403025da5f1ccb473b52706a6473dbdab76c7"
       },
       "binary": "super-kilix",
       "build": [
@@ -309,7 +309,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "joustix/joustix",
       "build": [
@@ -337,7 +337,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "chess-bash/chess-bash",
       "build": [
@@ -365,7 +365,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "kilix-fishtank/kilix-fishtank",
       "build": [
@@ -394,7 +394,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "kilix-lander/terminal-lander",
       "build": [
@@ -422,7 +422,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "kilix-brokeout/kitty-brokeout",
       "build": [
@@ -450,7 +450,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-land",
-        "ref": "8b2875678b1afec0f0ad74662993d2549912ecfc"
+        "ref": "98f2982038636852014ae928885f272143aca30e"
       },
       "binary": "kilix-land",
       "build": [
@@ -476,7 +476,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "kilix-minesweeper/kilix-minesweeper",
       "build": [
@@ -505,7 +505,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "solitaire-tui/kilix-solitaire",
       "build": [
@@ -534,7 +534,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-games",
-        "ref": "8ce5759465599f2f56e59ebfc464c91b91177790"
+        "ref": "8aeab4ed55ceee7e17f20767ded49eedc36d0cb0"
       },
       "binary": "tictactoe-tui/tictactoe-gfx",
       "build": [
@@ -563,7 +563,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-billiards",
-        "ref": "ed45fcfa77fe9957a7f481925970fb443b61b616"
+        "ref": "e66a3ba105230b7f064cf50d49b25057a859a05b"
       },
       "binary": "bin/kilix-billiards",
       "build": [
@@ -590,7 +590,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-pinball",
-        "ref": "37707ad1a19c5625f96eece4cd91caad31d3b676"
+        "ref": "edd4c39dd2f8e962b0d1e9ddde1d42f2ca22ed55"
       },
       "binary": "bin/kilix-pinball",
       "build": [
@@ -616,7 +616,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-hangman",
-        "ref": "3dfcbc219addf4e5a94f2f3787bd0852b4786a7c"
+        "ref": "cc76d86ff21a98e755047162ed0f7d9375bce3b2"
       },
       "binary": "bin/kilix-hangman",
       "build": [
@@ -643,7 +643,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/screemage-nukem-dingie-gerbils",
-        "ref": "52cdf80694c63da92ba8caf6369d766f9f66eee6"
+        "ref": "0f434df2d1c1bcc8764f18eaad302bf56cc7a7f7"
       },
       "binary": "bin/screemage-nukem-dingie-gerbils",
       "build": [
@@ -669,7 +669,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/legend-of-kilix",
-        "ref": "e0bc0e41fb8e0e5a9c3547b4197107069299a5cf"
+        "ref": "b0c6bea736e0f4550b46581211c5156b19ec3eda"
       },
       "binary": "legend-of-kilix",
       "build": [
@@ -695,7 +695,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/pleb-plant-grower",
-        "ref": "36a46aef2af5a2fdfcaf8053f8607c8474a379cd"
+        "ref": "f6e9b9c11bb4706058bb7e84139a3581e64ec787"
       },
       "binary": "pleb-plant-grower",
       "build": [

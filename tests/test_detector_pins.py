@@ -116,6 +116,25 @@ class DetectorPins(unittest.TestCase):
             'capabilities': ['kitty-graphics', 'kitty-keyboard', 'kitty-mouse', 'audio'],
             'launch': {'mode': 'terminal'},
         })
+        # The 0.2.4 launch fixes (a longer graphics probe that retries once,
+        # Billiards data beside its executable, Fantasy assets) repin every
+        # game to its fixed main; nothing else in any row changes.
+        launch_fixes = {
+            'kilix-games': '8aeab4ed55ceee7e17f20767ded49eedc36d0cb0',
+            'kilix-billiards': 'e66a3ba105230b7f064cf50d49b25057a859a05b',
+            'kilix-pinball': 'edd4c39dd2f8e962b0d1e9ddde1d42f2ca22ed55',
+            'kilix-hangman': 'cc76d86ff21a98e755047162ed0f7d9375bce3b2',
+            'screemage-nukem-dingie-gerbils': '0f434df2d1c1bcc8764f18eaad302bf56cc7a7f7',
+            'kilix-land': '98f2982038636852014ae928885f272143aca30e',
+            'super-kilix': '242403025da5f1ccb473b52706a6473dbdab76c7',
+            'pleb-tower': '0205806e36b312ab6b96674af1993c72f919b9f3',
+            'legend-of-kilix': 'b0c6bea736e0f4550b46581211c5156b19ec3eda',
+            'pleb-plant-grower': 'f6e9b9c11bb4706058bb7e84139a3581e64ec787',
+        }
+        for row in expected_games:
+            if row['source']['type'] == 'git':
+                row['source']['ref'] = launch_fixes[
+                    row['source']['repository'].rsplit('/', 1)[-1]]
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']
