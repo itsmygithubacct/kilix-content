@@ -714,6 +714,87 @@
       }
     },
     {
+      "id": "kilix-fantasy",
+      "label": "Kilix Fantasy",
+      "kind": "game",
+      "icon": "games",
+      "description": "Recruit twelve heroes and lead a four-member party across three changing worlds in Roads of the Last Atlas.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/kilix-fantasy",
+        "ref": "06fddc5e60a82f5a22effcb5b68ba6ee7ed67ab7"
+      },
+      "binary": "kilix-fantasy",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, Python 3, zlib, libm, and pthreads",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "pleb-bound",
+      "label": "Pleb-Bound",
+      "kind": "game",
+      "icon": "games",
+      "description": "Lead four suburban friends from Maple Loop to the Dead Letter Sea in a terminal RPG where you can talk your way out of fights.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/pleb-bound",
+        "ref": "170860f58b7927f991a0aabd4d01eab19a43468a"
+      },
+      "binary": "pleb-bound",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, Python 3, zlib, libm, and pthreads",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
+      "id": "chumrunner",
+      "label": "Chumrunner",
+      "kind": "game",
+      "icon": "games",
+      "description": "Lead a three-runner cyberpunk crew through tactical fights, matrix operations, and contracts that change who stays loyal.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/chumrunner",
+        "ref": "dc988bde380f9b78c213707752929a0a85cbfde7"
+      },
+      "binary": "chumrunner",
+      "build": [
+        "make",
+        "all"
+      ],
+      "dependency_hint": "needs a C11 compiler, make, Python 3, zlib, libm, and pthreads",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "kitty-mouse",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
+    },
+    {
       "id": "kilix-file",
       "label": "File Manager",
       "kind": "app",

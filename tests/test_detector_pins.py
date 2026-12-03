@@ -135,6 +135,39 @@ class DetectorPins(unittest.TestCase):
             if row['source']['type'] == 'git':
                 row['source']['ref'] = launch_fixes[
                     row['source']['repository'].rsplit('/', 1)[-1]]
+        # Kilix Fantasy, Pleb-Bound and Chumrunner join the launcher catalog
+        # at their 0.2.4 mains once their repositories are public.
+        for game_id, label, description, ref in (
+                ('kilix-fantasy', 'Kilix Fantasy',
+                 'Recruit twelve heroes and lead a four-member party across three '
+                 'changing worlds in Roads of the Last Atlas.',
+                 '06fddc5e60a82f5a22effcb5b68ba6ee7ed67ab7'),
+                ('pleb-bound', 'Pleb-Bound',
+                 'Lead four suburban friends from Maple Loop to the Dead Letter Sea '
+                 'in a terminal RPG where you can talk your way out of fights.',
+                 '170860f58b7927f991a0aabd4d01eab19a43468a'),
+                ('chumrunner', 'Chumrunner',
+                 'Lead a three-runner cyberpunk crew through tactical fights, matrix '
+                 'operations, and contracts that change who stays loyal.',
+                 'dc988bde380f9b78c213707752929a0a85cbfde7'),
+        ):
+            expected_games.append({
+                'id': game_id,
+                'label': label,
+                'kind': 'game',
+                'icon': 'games',
+                'description': description,
+                'source': {
+                    'type': 'git',
+                    'repository': f'https://github.com/itsmygithubacct/{game_id}',
+                    'ref': ref,
+                },
+                'binary': game_id,
+                'build': ['make', 'all'],
+                'dependency_hint': 'needs a C11 compiler, make, Python 3, zlib, libm, and pthreads',
+                'capabilities': ['kitty-graphics', 'kitty-keyboard', 'kitty-mouse', 'audio'],
+                'launch': {'mode': 'terminal'},
+            })
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']
