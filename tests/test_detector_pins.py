@@ -194,7 +194,7 @@ class DetectorPins(unittest.TestCase):
         # move to the main with the fix; nothing else in any row changes.
         for row in expected_games:
             if row['source'].get('repository', '').endswith('/kilix-games'):
-                row['source']['ref'] = '5f87b53ae72678da6ff912d7e90c8f004b6e7099'
+                row['source']['ref'] = '3b0714648fb421957754e9ec7c181586912198e0'
         # The 0.2.4 TODO passes move nine standalone games to their new
         # mains. Kilix Land's build runs Python 3, and the games whose
         # mouse input was checked gain kitty-mouse.
@@ -212,6 +212,7 @@ class DetectorPins(unittest.TestCase):
         mouse_ids = {
             'kilix-jpak', 'kilix-rancher', 'joustix', 'terminal-lander',
             'kilix-land', 'super-kilix', 'kilix-pinball', 'legend-of-kilix',
+            'chess-bash', 'kitty-brokeout', 'bashed-earth',
         }
         for row in expected_games:
             repository = row['source'].get('repository', '').rsplit('/', 1)[-1]
