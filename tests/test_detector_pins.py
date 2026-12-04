@@ -189,6 +189,12 @@ class DetectorPins(unittest.TestCase):
             repository = row['source'].get('repository', '').rsplit('/', 1)[-1]
             if row['source']['type'] == 'git' and repository in quiesce_fixes:
                 row['source']['ref'] = quiesce_fixes[repository]
+        # Play-testing found Kilix Solitaire freezing on New Game and Continue
+        # at window widths that are not a multiple of 32: the kilix-games ids
+        # move to the main with the fix; nothing else in any row changes.
+        for row in expected_games:
+            if row['source'].get('repository', '').endswith('/kilix-games'):
+                row['source']['ref'] = '5f87b53ae72678da6ff912d7e90c8f004b6e7099'
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']
