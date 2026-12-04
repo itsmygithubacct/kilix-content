@@ -168,6 +168,27 @@ class DetectorPins(unittest.TestCase):
                 'capabilities': ['kitty-graphics', 'kitty-keyboard', 'kitty-mouse', 'audio'],
                 'launch': {'mode': 'terminal'},
             })
+        # The 0.2.4 games release gate found that quitting under inline frames
+        # could leave the terminal in keyboard and mouse modes. Every game on
+        # kitty-terminal-session da95029 moves to a main that pins the game SDK
+        # with 662d034; nothing else in any row changes.
+        quiesce_fixes = {
+            'kilix-games': '1ce5cb578d6e24eb79e77dbc24be1b263a7bcfc4',
+            'pleb-tower': 'b1d043ff653cf24255ee93e33a3212feef11f678',
+            'super-kilix': '638a8cb53e3951132d761a492ef2c30f3d666ade',
+            'kilix-land': '75e4bde96ad586d598e1520ce7a738f5efc3ba88',
+            'kilix-billiards': 'f1dbfb6d9f196ff45b6b161eef21c1d9cac17791',
+            'kilix-pinball': '16a08a9e9c7dadb694e755af0a8ab5af51479a07',
+            'kilix-hangman': 'd1cde080633b08b14485d45dd92ab392bb7d6046',
+            'screemage-nukem-dingie-gerbils': '7689b9200674bbaec264c7782e9e5e8aeec33b21',
+            'pleb-plant-grower': '6e0b77ef24a9b6a4247a9c678613a9b661222864',
+            'pleb-bound': 'a10254c69c4c12c427f6093b45db0d6f212a862b',
+            'chumrunner': 'c10c4d457c36dba2cf07b723f954fe6d093927f5',
+        }
+        for row in expected_games:
+            repository = row['source'].get('repository', '').rsplit('/', 1)[-1]
+            if row['source']['type'] == 'git' and repository in quiesce_fixes:
+                row['source']['ref'] = quiesce_fixes[repository]
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']
