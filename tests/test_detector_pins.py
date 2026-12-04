@@ -224,6 +224,12 @@ class DetectorPins(unittest.TestCase):
             if row['id'] == 'kilix-land':
                 row['dependency_hint'] = (
                     'needs a C compiler, make, Python 3, zlib, libm, and pthreads')
+        # Kilix Fantasy was still on the session that restores input before
+        # the frame has finished. Its catalog row moves to the main that
+        # quiesces the framebuffer first; nothing else in the row changes.
+        for row in expected_games:
+            if row['source'].get('repository', '').endswith('/kilix-fantasy'):
+                row['source']['ref'] = '079cf534a3d1628db316efbeaa98c74db83ed95e'
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']
