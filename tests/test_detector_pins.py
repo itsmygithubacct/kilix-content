@@ -201,7 +201,7 @@ class DetectorPins(unittest.TestCase):
         todo_mains = {
             'kilix-billiards': 'c65a6ef4ee6ccdfc03e96cfbbf39f8be4bb97357',
             'kilix-pinball': 'e27eb9baca0f3795ece1b099b71763608dfe8230',
-            'kilix-land': '18736fc3cb4c3f7b71af49ad3d92461d0369b7c2',
+            'kilix-land': '91b6038df361664fe0ab3788d75b901366529463',
             'super-kilix': 'a1f3b669a8571837637281f257a60b77dbab577b',
             'pleb-tower': '2e35305788ab31b3d3f44c989479befb0f4d6158',
             'legend-of-kilix': '62308621db94a85b4e7ffdfdea11194dc4a28eca',
