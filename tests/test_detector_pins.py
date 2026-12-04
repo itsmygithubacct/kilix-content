@@ -200,12 +200,12 @@ class DetectorPins(unittest.TestCase):
         # mouse input was checked gain kitty-mouse.
         todo_mains = {
             'kilix-billiards': 'c65a6ef4ee6ccdfc03e96cfbbf39f8be4bb97357',
-            'kilix-pinball': '57dd0a76643a1dfe39a914854aebf7efe64c473d',
-            'kilix-land': 'cc5321bb34ed0df7b6017a2558e607d4e73340cf',
+            'kilix-pinball': 'e27eb9baca0f3795ece1b099b71763608dfe8230',
+            'kilix-land': '18736fc3cb4c3f7b71af49ad3d92461d0369b7c2',
             'super-kilix': 'a1f3b669a8571837637281f257a60b77dbab577b',
             'pleb-tower': '2e35305788ab31b3d3f44c989479befb0f4d6158',
             'legend-of-kilix': '62308621db94a85b4e7ffdfdea11194dc4a28eca',
-            'pleb-plant-grower': 'f8aab1d45f86eba0508045aceb79dfb1bc50b125',
+            'pleb-plant-grower': '86661974bac1e6dfe71e83a83c3d8b89f0a69f99',
             'pleb-bound': '9cfdbbfbbd46e90918c3619f59667aa9f7801d3e',
             'chumrunner': '9f28d69295c209b2d1069612b88c76d814b6c8c1',
         }
