@@ -195,6 +195,35 @@ class DetectorPins(unittest.TestCase):
         for row in expected_games:
             if row['source'].get('repository', '').endswith('/kilix-games'):
                 row['source']['ref'] = '5f87b53ae72678da6ff912d7e90c8f004b6e7099'
+        # The 0.2.4 TODO passes move nine standalone games to their new
+        # mains. Kilix Land's build runs Python 3, and the games whose
+        # mouse input was checked gain kitty-mouse.
+        todo_mains = {
+            'kilix-billiards': 'c65a6ef4ee6ccdfc03e96cfbbf39f8be4bb97357',
+            'kilix-pinball': '57dd0a76643a1dfe39a914854aebf7efe64c473d',
+            'kilix-land': 'cc5321bb34ed0df7b6017a2558e607d4e73340cf',
+            'super-kilix': 'a1f3b669a8571837637281f257a60b77dbab577b',
+            'pleb-tower': '2e35305788ab31b3d3f44c989479befb0f4d6158',
+            'legend-of-kilix': '62308621db94a85b4e7ffdfdea11194dc4a28eca',
+            'pleb-plant-grower': 'f8aab1d45f86eba0508045aceb79dfb1bc50b125',
+            'pleb-bound': '495971de73dfc30c8f70872f9f8d0f5a46523aee',
+            'chumrunner': '9f28d69295c209b2d1069612b88c76d814b6c8c1',
+        }
+        mouse_ids = {
+            'kilix-jpak', 'kilix-rancher', 'joustix', 'terminal-lander',
+            'kilix-land', 'super-kilix', 'kilix-pinball', 'legend-of-kilix',
+        }
+        for row in expected_games:
+            repository = row['source'].get('repository', '').rsplit('/', 1)[-1]
+            if row['source']['type'] == 'git' and repository in todo_mains:
+                row['source']['ref'] = todo_mains[repository]
+            if row['id'] in mouse_ids and 'kitty-mouse' not in row['capabilities']:
+                caps = row['capabilities']
+                index = caps.index('kitty-keyboard') + 1
+                row['capabilities'] = caps[:index] + ['kitty-mouse'] + caps[index:]
+            if row['id'] == 'kilix-land':
+                row['dependency_hint'] = (
+                    'needs a C compiler, make, Python 3, zlib, libm, and pthreads')
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']

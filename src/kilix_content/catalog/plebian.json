@@ -103,6 +103,7 @@
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
+        "kitty-mouse",
         "audio"
       ],
       "launch": {
@@ -131,6 +132,7 @@
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
+        "kitty-mouse",
         "audio"
       ],
       "launch": {
@@ -226,7 +228,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/pleb-tower",
-        "ref": "b1d043ff653cf24255ee93e33a3212feef11f678"
+        "ref": "2e35305788ab31b3d3f44c989479befb0f4d6158"
       },
       "binary": "pleb-tower",
       "build": [
@@ -283,7 +285,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/super-kilix",
-        "ref": "638a8cb53e3951132d761a492ef2c30f3d666ade"
+        "ref": "a1f3b669a8571837637281f257a60b77dbab577b"
       },
       "binary": "super-kilix",
       "build": [
@@ -294,6 +296,7 @@
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
+        "kitty-mouse",
         "audio"
       ],
       "launch": {
@@ -322,6 +325,7 @@
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
+        "kitty-mouse",
         "audio"
       ],
       "launch": {
@@ -407,6 +411,7 @@
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
+        "kitty-mouse",
         "audio"
       ],
       "launch": {
@@ -450,17 +455,18 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-land",
-        "ref": "75e4bde96ad586d598e1520ce7a738f5efc3ba88"
+        "ref": "cc5321bb34ed0df7b6017a2558e607d4e73340cf"
       },
       "binary": "kilix-land",
       "build": [
         "make",
         "all"
       ],
-      "dependency_hint": "needs a C compiler, make, zlib, libm, and pthreads",
+      "dependency_hint": "needs a C compiler, make, Python 3, zlib, libm, and pthreads",
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
+        "kitty-mouse",
         "audio"
       ],
       "launch": {
@@ -563,7 +569,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-billiards",
-        "ref": "f1dbfb6d9f196ff45b6b161eef21c1d9cac17791"
+        "ref": "c65a6ef4ee6ccdfc03e96cfbbf39f8be4bb97357"
       },
       "binary": "bin/kilix-billiards",
       "build": [
@@ -590,7 +596,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-pinball",
-        "ref": "16a08a9e9c7dadb694e755af0a8ab5af51479a07"
+        "ref": "57dd0a76643a1dfe39a914854aebf7efe64c473d"
       },
       "binary": "bin/kilix-pinball",
       "build": [
@@ -601,6 +607,7 @@
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
+        "kitty-mouse",
         "audio"
       ],
       "launch": {
@@ -669,7 +676,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/legend-of-kilix",
-        "ref": "b0c6bea736e0f4550b46581211c5156b19ec3eda"
+        "ref": "62308621db94a85b4e7ffdfdea11194dc4a28eca"
       },
       "binary": "legend-of-kilix",
       "build": [
@@ -680,6 +687,7 @@
       "capabilities": [
         "kitty-graphics",
         "kitty-keyboard",
+        "kitty-mouse",
         "audio"
       ],
       "launch": {
@@ -695,7 +703,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/pleb-plant-grower",
-        "ref": "6e0b77ef24a9b6a4247a9c678613a9b661222864"
+        "ref": "f8aab1d45f86eba0508045aceb79dfb1bc50b125"
       },
       "binary": "pleb-plant-grower",
       "build": [
@@ -749,7 +757,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/pleb-bound",
-        "ref": "a10254c69c4c12c427f6093b45db0d6f212a862b"
+        "ref": "495971de73dfc30c8f70872f9f8d0f5a46523aee"
       },
       "binary": "pleb-bound",
       "build": [
@@ -776,7 +784,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/chumrunner",
-        "ref": "c10c4d457c36dba2cf07b723f954fe6d093927f5"
+        "ref": "9f28d69295c209b2d1069612b88c76d814b6c8c1"
       },
       "binary": "chumrunner",
       "build": [
