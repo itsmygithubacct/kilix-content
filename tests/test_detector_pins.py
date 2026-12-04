@@ -206,7 +206,7 @@ class DetectorPins(unittest.TestCase):
             'pleb-tower': '2e35305788ab31b3d3f44c989479befb0f4d6158',
             'legend-of-kilix': '62308621db94a85b4e7ffdfdea11194dc4a28eca',
             'pleb-plant-grower': 'f8aab1d45f86eba0508045aceb79dfb1bc50b125',
-            'pleb-bound': '495971de73dfc30c8f70872f9f8d0f5a46523aee',
+            'pleb-bound': '9cfdbbfbbd46e90918c3619f59667aa9f7801d3e',
             'chumrunner': '9f28d69295c209b2d1069612b88c76d814b6c8c1',
         }
         mouse_ids = {

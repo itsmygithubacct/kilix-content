@@ -757,7 +757,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/pleb-bound",
-        "ref": "495971de73dfc30c8f70872f9f8d0f5a46523aee"
+        "ref": "9cfdbbfbbd46e90918c3619f59667aa9f7801d3e"
       },
       "binary": "pleb-bound",
       "build": [
