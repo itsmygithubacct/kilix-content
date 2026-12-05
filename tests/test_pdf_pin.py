@@ -1,8 +1,9 @@
 """Exercise the production trust root when selecting the reviewed PDF, Help and Needle apps."""
 import json
 from pathlib import Path
-import subprocess
 import unittest
+
+from tests.support.historical_catalog import historical_catalog
 from kilix_content import verified_packaged_catalog
 
 class PDFPinTests(unittest.TestCase):
@@ -10,9 +11,9 @@ class PDFPinTests(unittest.TestCase):
         catalog=verified_packaged_catalog()
         self.assertEqual(catalog.require('kilix-pdf-conversion').ref,'06d23487aaa71260f08bee40b619844c9e0b3845')
         self.assertEqual(catalog.require('kilix-help-llm').ref,'fff647d0b0ac7e419a46fb2be2e47b1b52bfee04')
-        self.assertEqual(catalog.require('kilix-needle').ref,'35254d40869b41b61bf55faa0de39beedfe1965e')
+        self.assertEqual(catalog.require('kilix-needle').ref,'83106b56440033ff4cff1505c51c4ea01e86301f')
         root=Path(__file__).resolve().parents[1]
-        before=json.loads(subprocess.check_output(['git','show','bc7ab69d6e0089729c7113b58563f3f0f0186301:src/kilix_content/catalog/plebian.json'],cwd=root))
+        before = historical_catalog()
         after=json.loads((root/'src/kilix_content/catalog/plebian.json').read_bytes())
         self.assertEqual(len(after['assets']),48)
         for document in (before, after):

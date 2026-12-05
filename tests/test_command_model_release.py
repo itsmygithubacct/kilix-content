@@ -1,8 +1,9 @@
 """An explicit command-model promotion must preserve unrelated catalog assets."""
 import json
 from pathlib import Path
-import subprocess
 import unittest
+
+from tests.support.historical_catalog import historical_catalog
 
 from kilix_content import verified_packaged_catalog
 
@@ -10,8 +11,7 @@ from kilix_content import verified_packaged_catalog
 class CommandModelReleaseTests(unittest.TestCase):
     def test_selected_release_and_unrelated_assets(self):
         root = Path(__file__).resolve().parents[1]
-        before = json.loads(subprocess.check_output([
-            'git', 'show', 'bc7ab69d6e0089729c7113b58563f3f0f0186301:src/kilix_content/catalog/plebian.json'], cwd=root))
+        before = historical_catalog()
         after = json.loads((root / 'src/kilix_content/catalog/plebian.json').read_bytes())
         for document in (before, after):
             document['assets'] = [a for a in document['assets']

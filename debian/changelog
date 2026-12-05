@@ -1,3 +1,9 @@
+kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1+needle1) UNRELEASED; urgency=medium
+
+  * Update the Needle source and command-model provenance in the catalog.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Sat, 05 Dec 2026 15:18:00 +0000
+
 kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1) UNRELEASED; urgency=medium
 
   * Select the Camera Recorder with Frigate parity, the YAMNet provider and the optional Coral installer.
