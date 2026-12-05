@@ -1877,7 +1877,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-needle",
-        "ref": "35254d40869b41b61bf55faa0de39beedfe1965e"
+        "ref": "83106b56440033ff4cff1505c51c4ea01e86301f"
       },
       "binary": "kilix-needle",
       "build": [
@@ -2181,7 +2181,7 @@
         "mode": "upstream-archive",
         "provenance": {
           "project": "itsmygithubacct/kilix-needle",
-          "revision": "5c7a887883dda580c3f7868d15e4e5be08dab27a",
+          "revision": "ce2fd4e9d86788608919e1cfb44a44eb461bcc46",
           "original_url": "https://github.com/itsmygithubacct/kilix-needle/releases/download/needle3-kilix-commands-20261026-v9/needle3-kilix-commands-20261026-v9.tar.gz"
         },
         "root": "needle3-kilix-commands-20261026-v9",
@@ -2396,7 +2396,7 @@
         "mode": "upstream-archive",
         "provenance": {
           "project": "itsmygithubacct/kilix-needle",
-          "revision": "4f3aeaff96bd2381a34396e2afb40b900840b8ec",
+          "revision": "98e492c90a61b9794ebb218925b902addddf310d",
           "original_url": "https://github.com/itsmygithubacct/kilix-needle/releases/download/lfm2-kilix-commands-20261115-v10/lfm2-kilix-commands-20261115-v10.tar.gz"
         },
         "root": "lfm2-kilix-commands-20261115-v10",
@@ -2622,7 +2622,7 @@
         "mode": "upstream-archive",
         "provenance": {
           "project": "itsmygithubacct/kilix-needle",
-          "revision": "3ea2c29f454a997598c839d75802b490cb78fc73",
+          "revision": "bd7d01fc0d1b7454c8ecb1152f8f6769dc3922fb",
           "original_url": "https://github.com/itsmygithubacct/kilix-needle/releases/download/lfm3-kilix-commands-20261103-v1/lfm3-kilix-commands-20261103-v1.tar.gz"
         },
         "root": "lfm3-kilix-commands-20261103-v1",

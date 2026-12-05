@@ -21,7 +21,7 @@ pre-1.0.
 
 ### Changed
 
-- Select Needle `bcef7e1738188ca951a6e16b608a01ec26f723e3` for Plebian-OS 0.2.3. With no LFM2 command model
+- Select Needle `51dc0f39b3f972782bd1338ecb1e3219a7049c58` for Plebian-OS 0.2.3. With no LFM2 command model
   installed, Kilix Ask reads requests with its grammar; this Needle fixes the
   five grammar readings deferred to 0.2.3 (history for labelled and `--job`
   requests; a directory or placement shared by launches that share a verb; a
@@ -30,7 +30,7 @@ pre-1.0.
   vendors this component at `a67f4a81`.
 - Select kilix-tui-utils `bd1999bd446a7e1f2d8ed440ff1c880884721452`, the 0.2.3 QEMU manager fix. The range from
   `cb3dffde` touches only `kilix-qemu-manager/` and its tests.
-- Select Needle `e9103f6ad714db33f38e0d9b7ee43483f2d9ce01`, which corrects the
+- Select Needle `365dff8becdd69f11a1caaaf879f3f71eb50eac4`, which corrects the
   first-use texts, keeps the delivery build tool and vendors this component
   with the earlier-delivery reuse.
 - Installing a versioned asset reuses an installed earlier delivery of it.
@@ -60,7 +60,7 @@ pre-1.0.
   installed v9 directory is not this asset and its receipt does not cover it.
   The modified-model notice is `ad951c96`. kilix-license moves `596ada2a` to
   `f363cf25`; the licence record digest is unchanged.
-- Select Needle `257e08568c51b1df4b344685b0d4428c78325804`. With nothing
+- Select Needle `4e277807b83882ef6899d695339a9d9bcb9d2c0a`. With nothing
   chosen, Ask uses LFM2 only on a machine that has this release's bundle
   installed with its receipt, and its grammar otherwise; it downloads no model
   on its own. `kilix-needle workflows choice` reports the backend and its
@@ -69,7 +69,7 @@ pre-1.0.
 
 ### Fixed
 
-- Select Needle `2df9ff0084d62989ce17c6819cffef69c98a339b` and kilix-tui-utils
+- Select Needle `658cc7eae1c7595f8b3da58d4c3b6730f29571e9` and kilix-tui-utils
   `cb3dffde8c9e0b5f8abe43f81ba8e74d94fdd336` for RC9. Agent logs share one
   inventory and a persistent full-history index, with BM25 CLI search and exact
   record citations. The 32 MiB source window no longer limits indexed history.
@@ -174,7 +174,7 @@ pre-1.0.
   the given age. `dashboard open` and `dashboard provider` take `--pane`. A
   SyntaxWarning printed by every command that imported the dashboard is gone.
   The build, binary and help action are unchanged.
-- Select Needle `9ca8ccfdfad758adf78bffa5fccaed631432f36c` and kilix-tui-utils
+- Select Needle `82cb695a6db56810fcd449805f4347f81f9b5f2d` and kilix-tui-utils
   `1a0b7d5fca6516bbc9685342e266b3a55422e098` for RC9's log reader. Current
   Claude and Codex transcripts read without unsupported-record errors, Grok
   sessions read by file, folder, session ID or pane, a full session ID reads
@@ -183,13 +183,13 @@ pre-1.0.
   fields. kilix-tui-utils adds `kilix-tool-errors`, which groups failed tool
   calls from recent agent sessions. The grammar and the vendored catalog pin
   are unchanged.
-- Select Needle `30ee74fe770a6c3b19b23e68e3a4c7dbe4deae77`. A plain ask
+- Select Needle `3573f38f25e7fae020a765650c5a290cdea35e93`. A plain ask
   with no job exits 3, and a pane or tab listing prints without asking to
   run it. The grammar and the vendored catalog pin are unchanged from
-  `a887e2fa`.
-- Select Needle `a887e2fae221272aece6b7b9aef143df8bc7ba64`, which vendors this
+  `c9a23d81`.
+- Select Needle `c9a23d818cfe0814189e86f1042d41b04d0d67b1`, which vendors this
   catalog's LFM2 delivery and notice record (content `81f2321b`) so its install
-  and runtime read the same terms the image records. Needle `3a8e41c5` still
+  and runtime read the same terms the image records. Needle `e70eac89` still
   vendored the v8 delivery with the agreement record. With no receipt, Needle
   now says no receipt records that the LFM2 terms were shown, not that the
   licence "has not been accepted". Ask reads an
@@ -216,17 +216,17 @@ pre-1.0.
 - Support the independently licensed LFM2 command-model derivative through
   Needle's versioned release archive, with full first-use terms and notices.
 
-- Select Needle `ca4f784` so explicit new-tab agent launches use the current
+- Select Needle `3cdef86` so explicit new-tab agent launches use the current
   directory without model inference.
 
-- Select Needle `e82bd5e` for deterministic live pane/tab inventories and
+- Select Needle `e6ef634` for deterministic live pane/tab inventories and
   receipt-bound completion of staged agent messages.
 - Build the catalog-pinned conversion tool when its OS-installed executable is
   unavailable, so EnCodec model conversion also works in user installations.
 
-- Combine request routing and the 0.2.2 desktop-command fixes in Needle `3aa90ea`.
+- Combine request routing and the 0.2.2 desktop-command fixes in Needle `5b92aa1`.
 
-- Advance kilix-needle from `53e881e` to `84ac35d`:
+- Advance kilix-needle from `b52cf3f` to `607ae89`:
   - **Request routing.** `kilix-needle ask`, and the MCP tools
     `kilix_ask_plan` and `kilix_ask_act`, send a plain request to the job that
     handles it. The router is a small local model that reads only the request
@@ -248,22 +248,22 @@ pre-1.0.
 - Select `kilix-amp` `fa9fc8f` so regular Open/Add and command-line file opening
   load M3U, M3U8 and PLS playlists. EnCodec remains enabled in the build.
 
-- Select `kilix-tui-utils` `8b461045` and `kilix-needle` `53e881e` to restore
+- Select `kilix-tui-utils` `8b461045` and `kilix-needle` `b52cf3f` to restore
   cited Help Search in the text desktop while keeping the workflow input,
-  detached resume and scrollback-aware transcript replay fixes. `53e881e`
-  merges Help Search (`7de6417`) into Needle main (`ecf5110`).
+  detached resume and scrollback-aware transcript replay fixes. `b52cf3f`
+  merges Help Search (`b5c16bc`) into Needle main (`d8c784f`).
 - Advance `kilix-amp` from `92f252b3` to `e5ce674e`, which follows the live
   header's epoch-start profile (OD-AT) and covers the C5 live paths. The build
   stays `make all ENCODEC=1`.
 
-- Advance kilix-needle to `12f5f7b` for read-only workflow model readiness
+- Advance kilix-needle to `6fb58b0` for read-only workflow model readiness
   and explicit licensed setup of missing assets.
 
-- Advance kilix-needle from `deb1225` to `083f1fb` for 0.2.2 RC4. It adds
+- Advance kilix-needle from `41845c3` to `ab0af3e` for 0.2.2 RC4. It adds
   a bounded cache within each parser request, preserving the grammar, input
   limits and refusal rules.
 
-- Advance kilix-needle from `747ae37` to `deb1225` for 0.2.2 RC4. Adds
+- Advance kilix-needle from `d34ffc0` to `41845c3` for 0.2.2 RC4. Adds
   deterministic relative navigation and launch/typing forms, journal routing,
   explicit-socket tmux CLI/MCP, structured actions and durable receipts, and
   action guidance with explicit timeout units and an optional focused MCP menu.
@@ -277,7 +277,7 @@ pre-1.0.
 
 ### Added
 
-- Move kilix-needle from 03c3462 to 747ae37 and kilix-rtsp from dc83447 to 74a8eb6 (0.2.2 rc3).
+- Move kilix-needle from b02235f to d34ffc0 and kilix-rtsp from dc83447 to 74a8eb6 (0.2.2 rc3).
   - **kilix-needle (journal round 4):** a name given two kinds is read as its tag, and an empty
     unit read also reads the tag. On held-out agent requests, journal first requests went from
     58% to 80.6% correct (an independent set: 63% to 89%); end to end, 12/12 on both Needle
@@ -286,7 +286,7 @@ pre-1.0.
     its session (`KILIX_RTSP_DETACHED_EXIT_SECONDS`, 0 = never). A lingering detached view was
     re-attached by every later kilix start into a hidden tab and decoded again; one camera desk
     had accumulated 29 copies of a single stream.
-- Move kilix-needle from 67b97ac to 03c3462 (0.2.2 rc3).
+- Move kilix-needle from 32905be to b02235f (0.2.2 rc3).
   - **Latency:** a job's engine loads only when a request needs it (CLI and MCP), the base
     engine may take up to 120 s to start under load, and setup gives Codex's MCP entry a 180 s
     tool timeout and a 30 s startup timeout. In a mixed-load A/B the CLI went from 46% to 83%
@@ -295,7 +295,7 @@ pre-1.0.
     model however they are worded; "find the pane titled X and close it" closes X; id questions
     point at `kilix pane list`.
   - **Agents:** more no-task shapes, and a program named in its own sentence.
-- Move kilix-needle from 2a5b856 to 67b97ac (0.2.2 rc3).
+- Move kilix-needle from 5ddd5bf to 32905be (0.2.2 rc3).
   - **System:** journal, package and process questions are read by their parts in the
     wordings agents use (levels, program tags, time windows, counts, package commands such as
     `dpkg-query -W`), and two or three reads of different kinds in one request are read
@@ -306,7 +306,7 @@ pre-1.0.
   - **Agents:** "no task" is read by its structure (a negation whose object is the task), and
     "leave the session open", "then stop" or "do not wait" say nothing more; a request that
     opens with a job name runs as that job.
-- Move kilix-needle from 9688501 to 2a5b856 and kilix-tui-utils from 9279f94 to d910110 (0.2.2 rc3).
+- Move kilix-needle from 4f6fb66 to 5ddd5bf and kilix-tui-utils from 9279f94 to d910110 (0.2.2 rc3).
   - **Panes:** exact pane commands in agents' wordings (quoted names, "In the pane titled X,
     type `CMD` and press Enter", "Split right and run bash") skip the model and are checked as the
     sentence they state; an agents launch sent to the panes CLI runs as the agents job; a tool
@@ -314,12 +314,12 @@ pre-1.0.
   - **MCP:** the logs provider is stated up front, and each plan tool points at its act tool.
   - **kilix-tui-utils:** a bare `kilix panes` lists the panes without a terminal, `send --enter`
     sends Enter as a separate write, and `close` says what it closed.
-- Move kilix-needle from 79b9387 to 9688501 (0.2.2 rc3).
+- Move kilix-needle from 81863ab to 4f6fb66 (0.2.2 rc3).
   - **Agents:** a request the agents grammar reads completely launches without asking the
     model, so a long directory is never rewritten; "... Do not give it a task. Then stop." reads.
   - **Files:** name searches in agents' words ("whose name starts with X under DIR",
     "find files named X-*") are read; help and a missing scope answer with the accepted form.
-- Move kilix-needle from e962930 to 79b9387 (0.2.2 rc3).
+- Move kilix-needle from e962930 to 81863ab (0.2.2 rc3).
   - **Panes:** a tab rename needs a rename in the clause that holds the name, typed commands
     go into plain `sh` panes, "pane 70" and "pane:70" name a pane, and a yes given in advance
     covers the typing wordings agents use.
