@@ -168,56 +168,35 @@ class DetectorPins(unittest.TestCase):
                 'capabilities': ['kitty-graphics', 'kitty-keyboard', 'kitty-mouse', 'audio'],
                 'launch': {'mode': 'terminal'},
             })
-        # The 0.2.4 games release gate found that quitting under inline frames
-        # could leave the terminal in keyboard and mouse modes. Every game on
-        # kitty-terminal-session da95029 moves to a main that pins the game SDK
-        # with 662d034; nothing else in any row changes.
-        quiesce_fixes = {
-            'kilix-games': '1ce5cb578d6e24eb79e77dbc24be1b263a7bcfc4',
-            'pleb-tower': 'b1d043ff653cf24255ee93e33a3212feef11f678',
-            'super-kilix': '638a8cb53e3951132d761a492ef2c30f3d666ade',
-            'kilix-land': '75e4bde96ad586d598e1520ce7a738f5efc3ba88',
-            'kilix-billiards': 'f1dbfb6d9f196ff45b6b161eef21c1d9cac17791',
-            'kilix-pinball': '16a08a9e9c7dadb694e755af0a8ab5af51479a07',
-            'kilix-hangman': 'd1cde080633b08b14485d45dd92ab392bb7d6046',
-            'screemage-nukem-dingie-gerbils': 'ca46b141a21411e881a6b630f61edb5404c4f949',
-            'pleb-plant-grower': '6e0b77ef24a9b6a4247a9c678613a9b661222864',
-            'pleb-bound': 'a10254c69c4c12c427f6093b45db0d6f212a862b',
-            'chumrunner': 'c10c4d457c36dba2cf07b723f954fe6d093927f5',
-        }
-        for row in expected_games:
-            repository = row['source'].get('repository', '').rsplit('/', 1)[-1]
-            if row['source']['type'] == 'git' and repository in quiesce_fixes:
-                row['source']['ref'] = quiesce_fixes[repository]
-        # Play-testing found Kilix Solitaire freezing on New Game and Continue
-        # at window widths that are not a multiple of 32: the kilix-games ids
-        # move to the main with the fix; nothing else in any row changes.
-        for row in expected_games:
-            if row['source'].get('repository', '').endswith('/kilix-games'):
-                row['source']['ref'] = '3b0714648fb421957754e9ec7c181586912198e0'
-        # The 0.2.4 TODO passes move nine standalone games to their new
-        # mains. Kilix Land's build runs Python 3, and the games whose
-        # mouse input was checked gain kitty-mouse.
-        todo_mains = {
-            'kilix-billiards': 'c65a6ef4ee6ccdfc03e96cfbbf39f8be4bb97357',
-            'kilix-pinball': 'e27eb9baca0f3795ece1b099b71763608dfe8230',
-            'kilix-land': '91b6038df361664fe0ab3788d75b901366529463',
-            'super-kilix': 'a1f3b669a8571837637281f257a60b77dbab577b',
-            'pleb-tower': '2e35305788ab31b3d3f44c989479befb0f4d6158',
-            'legend-of-kilix': '62308621db94a85b4e7ffdfdea11194dc4a28eca',
-            'pleb-plant-grower': '86661974bac1e6dfe71e83a83c3d8b89f0a69f99',
-            'pleb-bound': '9cfdbbfbbd46e90918c3619f59667aa9f7801d3e',
-            'chumrunner': '9f28d69295c209b2d1069612b88c76d814b6c8c1',
+        # Keep a single reviewed revision for each repository. All fifteen
+        # monorepo games use the same build of the shared terminal SDK.
+        game_revisions = {
+            'chumrunner': '4d91604db9aac52d82a5b08cdd181f646a0827a2',
+            'kilix-billiards': '1ad8b5d1a558da286866cd48f18525de68357d45',
+            'kilix-fantasy': '9486b3ee8fb2b18de7fb0b88a975593a46ef1dc7',
+            'kilix-games': 'e611410fb6b5107998c1c2dfeee9316e68bcc951',
+            'kilix-hangman': 'a065a0da8f2d809ef842d8e37db38f8b69f2f705',
+            'kilix-land': 'e5ea828adb1e377dff12d35f9e806515a6101685',
+            'kilix-pinball': 'ec6243ff9843cfb4ed829062ffd80fc62e40d434',
+            'legend-of-kilix': 'e4dc05ee57ef4421d9531deef4513983d879c721',
+            'pleb-bound': 'c835d9bd2e88fbdca9729e698a1a5e7ff8a670ec',
+            'pleb-plant-grower': 'e62b970dac68ee92d84472552278200867bf6a93',
+            'pleb-tower': 'e44d00aedf6e07d2569217751a9e7c38ba8488c6',
+            'screemage-nukem-dingie-gerbils': 'b9e913ad1818e792bd3862494a351e1f67bed45d',
+            'super-kilix': '4683117c9591e238f0db0b7491e8ef24a2d16d80',
         }
         mouse_ids = {
             'kilix-jpak', 'kilix-rancher', 'joustix', 'terminal-lander',
             'kilix-land', 'super-kilix', 'kilix-pinball', 'legend-of-kilix',
             'chess-bash', 'kitty-brokeout', 'bashed-earth',
+            'screemage-nukem-dingie-gerbils',
         }
         for row in expected_games:
             repository = row['source'].get('repository', '').rsplit('/', 1)[-1]
-            if row['source']['type'] == 'git' and repository in todo_mains:
-                row['source']['ref'] = todo_mains[repository]
+            if row['source']['type'] == 'git':
+                row['source']['ref'] = game_revisions[repository]
+            if row['id'] == 'kilix-minesweeper':
+                row['icon'] = 'tideglass'
             if row['id'] in mouse_ids and 'kitty-mouse' not in row['capabilities']:
                 caps = row['capabilities']
                 index = caps.index('kitty-keyboard') + 1
@@ -225,12 +204,6 @@ class DetectorPins(unittest.TestCase):
             if row['id'] == 'kilix-land':
                 row['dependency_hint'] = (
                     'needs a C compiler, make, Python 3, zlib, libm, and pthreads')
-        # Kilix Fantasy was still on the session that restores input before
-        # the frame has finished. Its catalog row moves to the main that
-        # quiesces the framebuffer first; nothing else in the row changes.
-        for row in expected_games:
-            if row['source'].get('repository', '').endswith('/kilix-fantasy'):
-                row['source']['ref'] = '079cf534a3d1628db316efbeaa98c74db83ed95e'
         self.assertEqual([row for row in after['content'] if row['kind'] == 'game'], expected_games)
         for document in (before, after):
             document['content'] = [row for row in document['content'] if row['kind'] != 'game']
