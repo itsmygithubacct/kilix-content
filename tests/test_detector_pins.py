@@ -11,7 +11,7 @@ class DetectorPins(unittest.TestCase):
         pins = {
             'kilix-amp': 'a66a010cc55d306d7a95e3bdefd536056e06bbbe',
             'kilix-object-detect': 'aea80723ff7cf667de567d833c306500d78ba735',
-            'kilix-nvr': 'afbae1543e99d4a716e3602159762c604bc32bc8',
+            'kilix-nvr': '11253929dd0f936bce291d371313dc148f2b92e9',
         }
         catalog = verified_packaged_catalog()
         for name, ref in pins.items():
