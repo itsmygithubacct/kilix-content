@@ -99,6 +99,28 @@ class RetiredOriginTests(unittest.TestCase):
         self.assertTrue(any(str(aside) in message for message in messages), messages)
         self.assertEqual(self.installer().ready(spec_for(self.new, self.new_ref)), executable)
 
+    def test_retired_github_clone_url_preserves_the_old_checkout(self) -> None:
+        release, origins = RETIRED_GIT_ORIGINS["chess-bash"]
+        origin = origins[0] + ".git"
+        run("git", "remote", "set-url", "origin", origin, cwd=self.installed)
+        installer = self.installer(retired={"fixture": (release, origins)})
+        executable = installer.ensure(spec_for(self.new, self.new_ref))
+        aside = self.data / "fixture.pre-0.2.4"
+        self.assertEqual(run("git", "remote", "get-url", "origin", cwd=aside), origin)
+        self.assertEqual((aside / "save.dat").read_text(), "level 9\n")
+        self.assertEqual(installer.ready(spec_for(self.new, self.new_ref)), executable)
+
+    def test_clone_suffix_only_applies_to_the_listed_github_game(self) -> None:
+        release, origins = RETIRED_GIT_ORIGINS["chess-bash"]
+        installer = self.installer(retired={"fixture": (release, origins)})
+        for url in (origins[0] + ".git.git", origins[0] + ".git/other",
+                    RETIRED_GIT_ORIGINS["joustix"][1][0] + ".git"):
+            with self.subTest(url=url):
+                run("git", "remote", "set-url", "origin", url, cwd=self.installed)
+                self.assertRefusedAndUntouched(installer, "unexpected origin")
+        run("git", "remote", "set-url", "origin", str(self.old) + ".git", cwd=self.installed)
+        self.assertRefusedAndUntouched(self.installer(), "unexpected origin")
+
     def test_an_earlier_aside_copy_is_never_overwritten(self) -> None:
         (self.data / "fixture.pre-0.2.4").mkdir()
         (self.data / "fixture.pre-0.2.4" / "keep").write_text("first\n")

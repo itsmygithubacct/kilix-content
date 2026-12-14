@@ -1107,7 +1107,11 @@ class Installer:
         if (
             origin
             and origin != spec.repository
-            and origin in origins
+            # GitHub's HTTPS clone URL includes .git. Accept that spelling
+            # only for the exact retired repositories listed for this game.
+            and (origin in origins or (
+                origin.startswith(_GITHUB) and origin.removesuffix(".git") in origins
+            ))
             and release
             and all(part.isalnum() for part in release.split("."))
         ):
