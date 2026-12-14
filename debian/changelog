@@ -1,3 +1,10 @@
+kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1+needle1+help2) UNRELEASED; urgency=medium
+
+  * Select the Help revision with complete package update, ownership and
+    recovery references for Plebian-OS 0.2.4.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Mon, 14 Dec 2026 21:14:12 +0000
+
 kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1+needle1) UNRELEASED; urgency=medium
 
   * Update the Needle source and command-model provenance in the catalog.

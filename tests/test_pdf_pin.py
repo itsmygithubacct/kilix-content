@@ -10,7 +10,7 @@ class PDFPinTests(unittest.TestCase):
     def test_reviewed_consumers_and_unchanged_model_assets(self):
         catalog=verified_packaged_catalog()
         self.assertEqual(catalog.require('kilix-pdf-conversion').ref,'06d23487aaa71260f08bee40b619844c9e0b3845')
-        self.assertEqual(catalog.require('kilix-help-llm').ref,'fff647d0b0ac7e419a46fb2be2e47b1b52bfee04')
+        self.assertEqual(catalog.require('kilix-help-llm').ref,'431b228a882756cc1e3a6410b46c8b7dc6e7d09a')
         self.assertEqual(catalog.require('kilix-needle').ref,'83106b56440033ff4cff1505c51c4ea01e86301f')
         root=Path(__file__).resolve().parents[1]
         before = historical_catalog()

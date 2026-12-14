@@ -34,7 +34,7 @@ class DetectorPins(unittest.TestCase):
             elif entry['id'] == 'kilix-pdf-conversion':
                 entry['source']['ref'] = '06d23487aaa71260f08bee40b619844c9e0b3845'
             elif entry['id'] == 'kilix-help-llm':
-                entry['source']['ref'] = 'fff647d0b0ac7e419a46fb2be2e47b1b52bfee04'
+                entry['source']['ref'] = '431b228a882756cc1e3a6410b46c8b7dc6e7d09a'
             elif entry['id'] == 'playalong':
                 # 2026-11-08: Playalong takes every model from Kilix's
                 # licence records and never downloads one itself.
