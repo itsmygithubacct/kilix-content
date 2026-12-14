@@ -180,7 +180,7 @@ class DetectorPins(unittest.TestCase):
             'kilix-billiards': 'f1dbfb6d9f196ff45b6b161eef21c1d9cac17791',
             'kilix-pinball': '16a08a9e9c7dadb694e755af0a8ab5af51479a07',
             'kilix-hangman': 'd1cde080633b08b14485d45dd92ab392bb7d6046',
-            'screemage-nukem-dingie-gerbils': '7689b9200674bbaec264c7782e9e5e8aeec33b21',
+            'screemage-nukem-dingie-gerbils': 'ca46b141a21411e881a6b630f61edb5404c4f949',
             'pleb-plant-grower': '6e0b77ef24a9b6a4247a9c678613a9b661222864',
             'pleb-bound': 'a10254c69c4c12c427f6093b45db0d6f212a862b',
             'chumrunner': 'c10c4d457c36dba2cf07b723f954fe6d093927f5',

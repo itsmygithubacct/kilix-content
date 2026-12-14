@@ -653,7 +653,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/screemage-nukem-dingie-gerbils",
-        "ref": "7689b9200674bbaec264c7782e9e5e8aeec33b21"
+        "ref": "ca46b141a21411e881a6b630f61edb5404c4f949"
       },
       "binary": "bin/screemage-nukem-dingie-gerbils",
       "build": [
