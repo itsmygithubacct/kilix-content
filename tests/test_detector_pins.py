@@ -171,19 +171,19 @@ class DetectorPins(unittest.TestCase):
         # Keep a single reviewed revision for each repository. All fifteen
         # monorepo games use the same build of the shared terminal SDK.
         game_revisions = {
-            'chumrunner': '4d91604db9aac52d82a5b08cdd181f646a0827a2',
-            'kilix-billiards': '1ad8b5d1a558da286866cd48f18525de68357d45',
-            'kilix-fantasy': '9486b3ee8fb2b18de7fb0b88a975593a46ef1dc7',
-            'kilix-games': 'e611410fb6b5107998c1c2dfeee9316e68bcc951',
-            'kilix-hangman': 'a065a0da8f2d809ef842d8e37db38f8b69f2f705',
-            'kilix-land': 'e5ea828adb1e377dff12d35f9e806515a6101685',
-            'kilix-pinball': 'ec6243ff9843cfb4ed829062ffd80fc62e40d434',
-            'legend-of-kilix': 'e4dc05ee57ef4421d9531deef4513983d879c721',
-            'pleb-bound': 'c835d9bd2e88fbdca9729e698a1a5e7ff8a670ec',
-            'pleb-plant-grower': 'e62b970dac68ee92d84472552278200867bf6a93',
-            'pleb-tower': 'e44d00aedf6e07d2569217751a9e7c38ba8488c6',
-            'screemage-nukem-dingie-gerbils': 'b9e913ad1818e792bd3862494a351e1f67bed45d',
-            'super-kilix': '4683117c9591e238f0db0b7491e8ef24a2d16d80',
+            'chumrunner': '452aaa009a08a53811f61d1ea7f3ba7871305a6b',
+            'kilix-billiards': '92d587cebfc468d237c630bbc5e04d4cadef5e49',
+            'kilix-fantasy': '8f586d4b43de3e9fd84fce87cda5e19d2cba0168',
+            'kilix-games': '396d5fd52ab54cd5bb37b92c80540dac89859c2b',
+            'kilix-hangman': 'd5edf11d272bd19a40c48824e399029e36adddf9',
+            'kilix-land': '63da97cb90d0ee7fbdb7c0bf2278a393cdbe9e90',
+            'kilix-pinball': '67d122d06248bf0ba69ac2704243a6d5cab60989',
+            'legend-of-kilix': '7cd32256c605f3acae46d500a734501ec1535300',
+            'pleb-bound': 'cac1337aaf42adf3f1635ed58ce50bddc3e4a53c',
+            'pleb-plant-grower': 'a8e044f227d1de9f6e0c3592850ffbd5ac8bd494',
+            'pleb-tower': '5abaf6ddcf628ee3758ddc29f3d578e177b22b4a',
+            'screemage-nukem-dingie-gerbils': '8d40cd8c2320dc73c411e124d300c10e26145580',
+            'super-kilix': '1db4c933873ff5372f36fb25a10b3400e72d487b',
         }
         mouse_ids = {
             'kilix-jpak', 'kilix-rancher', 'joustix', 'terminal-lander',
