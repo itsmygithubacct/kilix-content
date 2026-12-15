@@ -8,6 +8,23 @@ from kilix_content import verified_packaged_catalog
 
 
 class DetectorPins(unittest.TestCase):
+    def test_puzzllm_uses_its_own_checkout_and_preserves_the_existing_game_sdk(self):
+        catalog = verified_packaged_catalog()
+        room = catalog.require('puzzllm')
+        self.assertEqual(room.install_id, 'puzzllm')
+        self.assertEqual(room.repository, 'https://github.com/itsmygithubacct/kilix-games')
+        self.assertEqual(room.ref, '5bcd599ce4459fa807294f6117d0b9213fa27e80')
+        self.assertEqual((room.kind, room.source_type, room.launch_mode),
+                         ('game', 'git', 'terminal'))
+        self.assertEqual(room.build, ('make', '-C', 'puzzllm', 'all'))
+        self.assertEqual(room.binary, 'puzzllm/bin/puzzllm')
+        previous = [entry for entry in catalog
+                    if entry.repository == room.repository and entry.content_id != room.content_id]
+        self.assertEqual(len(previous), 12)
+        self.assertEqual({entry.ref for entry in previous},
+                         {'6d08a74fa6e0496a842944151d514d05139eff94'})
+        self.assertEqual(len({entry.install_id for entry in previous + [room]}), 13)
+
     def test_selection_preserves_assets_and_application_behavior(self):
         pins = {
             'kilix-amp': 'a66a010cc55d306d7a95e3bdefd536056e06bbbe',
@@ -80,7 +97,9 @@ class DetectorPins(unittest.TestCase):
         # 2026-11-10: Todo and Scheduled Tasks are added for 0.2.4. They are
         # new entries and change no existing one. Outline passes --cells
         # because tui is another name for gui on these two programs.
-        added = ('kilix-todo', 'kilix-scheduled-task')
+        # PuzzLLM is an independent entry. Compare every pre-existing game
+        # with its own historical source and behavior below.
+        added = ('kilix-todo', 'kilix-scheduled-task', 'puzzllm')
         self.assertEqual([entry['id'] for entry in before['content'] if entry['id'] in added], [])
         self.assertEqual([entry['id'] for entry in after['content'] if entry['id'] in added],
                          list(added))

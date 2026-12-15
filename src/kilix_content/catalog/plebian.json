@@ -2067,6 +2067,33 @@
         "mode": "xpane",
         "preferred_size": "960x600"
       }
+    },
+    {
+      "id": "puzzllm",
+      "label": "PuzzLLM",
+      "kind": "game",
+      "icon": "games",
+      "description": "Solve programming puzzles with a local agent.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/kilix-games",
+        "ref": "5bcd599ce4459fa807294f6117d0b9213fa27e80"
+      },
+      "binary": "puzzllm/bin/puzzllm",
+      "build": [
+        "make",
+        "-C",
+        "puzzllm",
+        "all"
+      ],
+      "dependency_hint": "needs a C compiler, make, pkg-config, zlib, FreeType and Fontconfig development files",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard"
+      ],
+      "launch": {
+        "mode": "terminal"
+      }
     }
   ],
   "assets": [
