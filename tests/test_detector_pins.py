@@ -172,12 +172,12 @@ class DetectorPins(unittest.TestCase):
         # monorepo games use the same build of the shared terminal SDK.
         game_revisions = {
             'chumrunner': '452aaa009a08a53811f61d1ea7f3ba7871305a6b',
-            'kilix-billiards': '92d587cebfc468d237c630bbc5e04d4cadef5e49',
+            'kilix-billiards': '639ab93f10a703ac542f6166530c8b494c8f5127',
             'kilix-fantasy': '684367c84ab40007fcbbe915b7a0c7900670c567',
             'kilix-games': '396d5fd52ab54cd5bb37b92c80540dac89859c2b',
             'kilix-hangman': 'd5edf11d272bd19a40c48824e399029e36adddf9',
             'kilix-land': '63da97cb90d0ee7fbdb7c0bf2278a393cdbe9e90',
-            'kilix-pinball': '67d122d06248bf0ba69ac2704243a6d5cab60989',
+            'kilix-pinball': 'aa7af8e4efb733f23a3f952126a623535479cbcf',
             'legend-of-kilix': '7cd32256c605f3acae46d500a734501ec1535300',
             'pleb-bound': 'cac1337aaf42adf3f1635ed58ce50bddc3e4a53c',
             'pleb-plant-grower': 'a8e044f227d1de9f6e0c3592850ffbd5ac8bd494',

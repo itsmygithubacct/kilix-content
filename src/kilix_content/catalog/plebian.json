@@ -572,7 +572,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-billiards",
-        "ref": "92d587cebfc468d237c630bbc5e04d4cadef5e49"
+        "ref": "639ab93f10a703ac542f6166530c8b494c8f5127"
       },
       "binary": "bin/kilix-billiards",
       "build": [
@@ -599,7 +599,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-pinball",
-        "ref": "67d122d06248bf0ba69ac2704243a6d5cab60989"
+        "ref": "aa7af8e4efb733f23a3f952126a623535479cbcf"
       },
       "binary": "bin/kilix-pinball",
       "build": [

@@ -19,6 +19,12 @@ pre-1.0.
 
 ## Unreleased
 
+### 2026-12-16
+
+- Install verified Linux releases of Kilix Billiards 0.3.3 and Kilix Pinball
+  1.0.2 with integrated sound. Prefer the local Plebian-OS games when present.
+- Keep source builds available through `KILIX_GAME_BUILD=source`.
+
 ### Changed
 
 - Select Needle `bcef7e1738188ca951a6e16b608a01ec26f723e3` for Plebian-OS 0.2.3. With no LFM2 command model

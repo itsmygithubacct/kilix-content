@@ -24,6 +24,7 @@ import zipfile
 import json
 from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
+from pathlib import Path
 from datetime import datetime, timezone
 
 from kilix_license.coverage import AssetRef, require as require_license
@@ -31,6 +32,7 @@ from kilix_license.records import RecordIndex
 from kilix_license.store import ReceiptStore
 from kilix_license.texts import TextStore
 
+from . import game_releases
 from .fetch import (
     DownloadError,
     Progress,
@@ -803,6 +805,12 @@ class Installer:
             return False
 
     @staticmethod
+    def system_game(spec: ContentSpec) -> str | None:
+        """Recognize a preinstalled game without creating a user data directory."""
+        game = game_releases.select(spec, dict(os.environ))
+        return game.verify(game_releases.SYSTEM / game.name) if game else None
+
+    @staticmethod
     def system_converter(spec: ContentSpec) -> str | None:
         """Find the OS launcher declared for this exact packaged tool."""
         if spec.kind != "tool":
@@ -868,6 +876,16 @@ class Installer:
                     f"duplicate provided content id: {spec.content_id}"
                 )
             seen.add(spec.content_id)
+
+        if len(provided) == 1:
+            reserved = game_releases.managed(first, self.root, directory)
+            if directory is None or reserved:
+                game = game_releases.select(first, self.env, self.root)
+                if game is not None:
+                    return {first.content_id: game.ready(self.root)}
+                if reserved:
+                    # Never treat a stale release as an unmanaged executable.
+                    return {first.content_id: None}
 
         # A standalone converter can already belong to the OS. Use the same
         # absolute launcher as model conversion. Explicit directories still
@@ -937,6 +955,9 @@ class Installer:
             if ready:
                 return ready
             if spec.source_type == "git":
+                game = game_releases.select(spec, self.env, self.root)
+                if game is not None:
+                    return self._ensure_game_release(spec, game, report)
                 return self._ensure_git(spec, report)
             return self._ensure_archive(spec, report)
 
@@ -1275,6 +1296,43 @@ class Installer:
         if not ready:
             raise InstallError(f"installed content has no runnable {spec.binary}")
         return ready
+
+    def _ensure_game_release(
+        self, spec: ContentSpec, game: game_releases.Release, report: Report
+    ) -> str:
+        destination = Path(self.root) / game.name
+        if os.path.lexists(game_releases.SYSTEM / game.name):
+            raise InstallError(f"installed system game failed verification: {game.name}")
+        if os.path.lexists(destination):
+            raise InstallError(
+                f"installed game failed verification, refusing to replace {destination}"
+            )
+        stage = Path(self._create_stage(spec))
+        try:
+            payload = stage / "game.tar.gz"
+            unpacked = stage / "unpacked"
+            unpacked.mkdir(mode=0o700)
+            deadline = (None if self.command_timeout is None
+                        else time.monotonic() + self.command_timeout)
+            report(f"Downloading {spec.label} {game.version} ({game.renderer}, "
+                   "integrated game audio)")
+            fetch_exact(game.url, str(payload), expected_bytes=game.size,
+                        expected_sha256=game.sha256, deadline=deadline,
+                        installed_bytes=64 * 1024 * 1024)
+            with tarfile.open(payload, "r:gz") as archive:
+                safe_extract_tar(archive, str(unpacked), max_members=256,
+                                 max_bytes=64 * 1024 * 1024)
+            candidate = unpacked / game.name
+            if not game.verify(candidate):
+                raise InstallError("game contents did not match the release manifest")
+            if os.path.lexists(destination):
+                raise InstallError(f"game destination already exists: {destination}")
+            candidate.rename(destination)
+        except (DownloadError, OSError, tarfile.TarError, EOFError) as exc:
+            raise InstallError(f"could not install {spec.label}: {exc}") from exc
+        finally:
+            shutil.rmtree(stage, ignore_errors=True)
+        return str(destination / spec.binary)
 
     def _ensure_archive(self, spec: ContentSpec, report: Report) -> str:
         destination = self.destination(spec)

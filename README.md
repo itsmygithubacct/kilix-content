@@ -13,9 +13,12 @@ application and game menus.
 ## What it does
 
 - Holds one catalog, [`src/kilix_content/catalog/plebian.json`](src/kilix_content/catalog/plebian.json):
-  at this commit 1 package, 55 content entries (37 applications, 16 games,
-  2 tools) and 43 model assets. See [docs/catalog.md](docs/catalog.md) for the
+  at this commit 1 package, 69 content entries (39 applications, 28 games,
+  2 tools) and 48 model assets. See [docs/catalog.md](docs/catalog.md) for the
   full list.
+- Offers complete Linux x86-64 builds of [Kilix Billiards](https://github.com/itsmygithubacct/kilix-billiards/releases/tag/v0.3.3)
+  and [Kilix Pinball](https://github.com/itsmygithubacct/kilix-pinball/releases/tag/v1.0.2).
+  See [game downloads and source builds](docs/installer.md#playable-game-releases).
 - Installs Git content at an exact 40-character commit, builds it with an
   argv-only command (never a shell), verifies the checkout and atomically
   selects the result below a user-owned directory.

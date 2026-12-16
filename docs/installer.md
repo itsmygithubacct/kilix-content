@@ -37,6 +37,35 @@ install declared operating-system capabilities, but privileged provisioning
 must not execute catalog build commands. Kilix performs content builds as the
 desktop user below its application data directory.
 
+## Playable game releases
+
+On Linux x86-64 with glibc 2.38 or newer, the installer can use the complete
+Billiards and Pinball games. Run `kilix games play kilix-billiards` or
+`kilix games play kilix-pinball`. Each game plays offline after installation.
+The executable includes the mixed effects. A working `pacat`, `pw-play`,
+`aplay` or `play` is needed to hear them.
+
+The [release pins](../src/kilix_content/game_releases.py) bind the game ID,
+repository, commit, executable, renderer, archive size, SHA-256 and installed
+file manifest. The installer checks the download before unpacking in a
+private directory, then verifies the executable, artwork, data and notices
+on every selection. Each version has its own directory. An existing source
+checkout and user saves stay in place.
+
+A matching game under `/usr/lib/kilix/games` takes precedence in auto mode.
+Kilix reuses existing downloads across display sessions. For a new install,
+a Wayland session with the graphics libraries gets a native window.
+Other sessions get a terminal build. Computers using an offline source carrier
+without an installed edition, older systems and other architectures retain
+the Git build. A changed or damaged release fails verification.
+
+For the original source audio, run
+`KILIX_GAME_BUILD=source kilix games play kilix-pinball`. You can also set
+`KILIX_GAME_BUILD` to `terminal` or `wayland` to select a specific build.
+The [ElevenLabs Sound Effects terms](https://elevenlabs.io/creative-terms)
+cover the generated material in the finished games. It is outside the
+source code license. Each download includes its own notices.
+
 ## Use
 
 ```python
