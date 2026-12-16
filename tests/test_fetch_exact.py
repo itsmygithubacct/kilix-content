@@ -93,30 +93,39 @@ class FetchExactTests(unittest.TestCase):
         with self.assertRaises(DownloadError) as raised:
             self._fetch(url, deadline=time.monotonic() + 0.2)
         self.assertEqual(raised.exception.kind, "deadline")
-        self.assertTrue((self.scratch / "out.bin.part").exists() or True)
+        self.assertFalse((self.scratch / "out.bin").exists())
+        partial = self.scratch / "out.bin.part"
+        if partial.exists():
+            self.assertTrue(self.body.startswith(partial.read_bytes()))
 
     def test_cancel_mid_body(self) -> None:
         url = self.upstream.add("/slow", self.body)
-        cancelled = {"flag": False}
+        cancelled_at = None
 
         def flag() -> bool:
-            return cancelled["flag"]
+            return cancelled_at is not None
 
         def progress(event: Progress) -> None:
-            if event.phase == "download" and event.done > 0:
-                cancelled["flag"] = True
+            nonlocal cancelled_at
+            if event.phase == "download" and event.done > 0 and cancelled_at is None:
+                # Measure cancellation from the first block, after TLS setup.
+                cancelled_at = time.monotonic()
 
-        started = time.monotonic()
+        partial = self.scratch / "partial"
         with mock.patch("kilix_content.fetch._BLOCK", 16):
             with self.assertRaises(DownloadError) as raised:
                 self._fetch(
                     url,
                     cancelled=flag,
                     progress=progress,
-                    partial_dir=str(self.scratch / "partial"),
+                    partial_dir=str(partial),
+                    deadline=time.monotonic() + 10,
                 )
         self.assertEqual(raised.exception.kind, "cancelled")
-        self.assertLess(time.monotonic() - started, 1.0)
+        self.assertIsNotNone(cancelled_at)
+        self.assertLess(time.monotonic() - cancelled_at, 1.0)
+        self.assertEqual((partial / "0.part").read_bytes(), self.body[:16])
+        self.assertFalse((self.scratch / "out.bin").exists())
 
     def test_sha_mismatch_deletes_partial(self) -> None:
         url = self.upstream.add("/bad", self.body)
