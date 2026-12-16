@@ -12,7 +12,7 @@ _RELEASE_ID = "0.2.2"
 # Production trust root. Re-pinned by tools/generate_upstream_records.py with
 # the old-value guard whenever catalog/plebian.json bytes change.
 _CATALOG_SHA256 = (
-    "3119e6496d2bda046602e5fb240f21bd57fc56ecc9f74fb7eae1ea3f5d7635cd"
+    "b001fbde9a74cad8159585a3d02dc4d0d6a5eb6ce3f72c1206609951612451b3"
 )
 _ASSET_V3_SCHEMA_SHA256 = (
     "a884f259da5275016744f0a4ff08d970084404cc01ebf2e261692b0522162b20"
