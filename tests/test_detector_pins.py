@@ -173,7 +173,7 @@ class DetectorPins(unittest.TestCase):
         game_revisions = {
             'chumrunner': '452aaa009a08a53811f61d1ea7f3ba7871305a6b',
             'kilix-billiards': '92d587cebfc468d237c630bbc5e04d4cadef5e49',
-            'kilix-fantasy': '8f586d4b43de3e9fd84fce87cda5e19d2cba0168',
+            'kilix-fantasy': '684367c84ab40007fcbbe915b7a0c7900670c567',
             'kilix-games': '396d5fd52ab54cd5bb37b92c80540dac89859c2b',
             'kilix-hangman': 'd5edf11d272bd19a40c48824e399029e36adddf9',
             'kilix-land': '63da97cb90d0ee7fbdb7c0bf2278a393cdbe9e90',

@@ -734,7 +734,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-fantasy",
-        "ref": "8f586d4b43de3e9fd84fce87cda5e19d2cba0168"
+        "ref": "684367c84ab40007fcbbe915b7a0c7900670c567"
       },
       "binary": "kilix-fantasy",
       "build": [
