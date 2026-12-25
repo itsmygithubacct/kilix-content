@@ -11,7 +11,7 @@ class PDFPinTests(unittest.TestCase):
         catalog=verified_packaged_catalog()
         self.assertEqual(catalog.require('kilix-pdf-conversion').ref,'06d23487aaa71260f08bee40b619844c9e0b3845')
         self.assertEqual(catalog.require('kilix-help-llm').ref,'431b228a882756cc1e3a6410b46c8b7dc6e7d09a')
-        self.assertEqual(catalog.require('kilix-needle').ref,'83106b56440033ff4cff1505c51c4ea01e86301f')
+        self.assertEqual(catalog.require('kilix-needle').ref,'37269ba3514fddb7fdf4f9507c153869c687b54d')
         root=Path(__file__).resolve().parents[1]
         before = historical_catalog()
         after=json.loads((root/'src/kilix_content/catalog/plebian.json').read_bytes())

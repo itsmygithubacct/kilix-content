@@ -1,3 +1,9 @@
+kilix-content (0.4.0+packaging6) UNRELEASED; urgency=medium
+
+  * Select the 0.2.4 Needle and the toolkit commit it uses.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 25 Dec 2026 12:30:00 +0000
+
 kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1+needle1+help2+puzzllm1) UNRELEASED; urgency=medium
 
   * Add PuzzLLM to the games catalog at its tested revision. Preserve the
