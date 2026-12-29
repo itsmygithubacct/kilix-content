@@ -30,6 +30,7 @@ class DetectorPins(unittest.TestCase):
             'kilix-amp': 'a66a010cc55d306d7a95e3bdefd536056e06bbbe',
             'kilix-object-detect': 'aea80723ff7cf667de567d833c306500d78ba735',
             'kilix-nvr': 'fbc5f61b3480a91a1850b34399064fcc43faa224',
+            'kilix-rtsp': '23a539888af7f675300ebc17898bccc2b212c0d0',
         }
         catalog = verified_packaged_catalog()
         for name, ref in pins.items():
@@ -50,6 +51,12 @@ class DetectorPins(unittest.TestCase):
                     # Recorder v0.2.4 checks camera certificates and draws PNGs.
                     entry['dependency_hint'] = entry['dependency_hint'].replace(
                         'sqlite3 and zlib', 'SQLite, OpenSSL, libpng and zlib')
+                elif entry['id'] == 'kilix-rtsp':
+                    # The viewer reads the camera list the recorder reads,
+                    # so it must know the same certificate settings.
+                    entry['dependency_hint'] = entry['dependency_hint'].replace(
+                        'zlib development files to build and',
+                        'OpenSSL and zlib development files to build, and')
             elif entry['id'] == 'kilix-pdf':
                 entry['source']['ref'] = '32dde4f57328b3b7c12330246e346e4150c8fee1'
             elif entry['id'] == 'kilix-pdf-conversion':

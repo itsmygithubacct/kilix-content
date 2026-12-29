@@ -1353,14 +1353,14 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-rtsp",
-        "ref": "bf5128f2575f9b210956da479a7da2be5133fe8c"
+        "ref": "23a539888af7f675300ebc17898bccc2b212c0d0"
       },
       "binary": "build/kilix-rtsp",
       "build": [
         "make",
         "all"
       ],
-      "dependency_hint": "needs zlib development files to build and the ffmpeg binary at run time",
+      "dependency_hint": "needs OpenSSL and zlib development files to build, and the ffmpeg binary at run time",
       "capabilities": [
         "network"
       ],
