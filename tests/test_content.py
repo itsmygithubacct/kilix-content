@@ -91,7 +91,7 @@ class ContentTests(unittest.TestCase):
         # The Music playback wave (OD-BN). tests/test_consumer_selection.py
         # says why this value moved and what a re-pin does if it does not.
         self.assertEqual(
-            files.ref, "34863a1f0ce8836d4cc3114a00a97dac911e59aa"
+            files.ref, "b65ee7a46d11a6d4cd53f3bf8aa48c1c6f06bff7"
         )
         self.assertEqual(files.require_action("open").argv, ("--open",))
         self.assertIn("application/pdf", pdf_conversion.accepts)

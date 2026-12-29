@@ -68,7 +68,7 @@ class DetectorPins(unittest.TestCase):
                 # licence records and never downloads one itself.
                 entry['source']['ref'] = 'a11a02195765f3411249587918864e95dbf1fd9b'
             elif entry['id'] == 'kilix-needle':
-                entry['source']['ref'] = '36cb557b01ebfafc4d5a7e8decad1e3a28a5d52f'
+                entry['source']['ref'] = 'dd49acc7b7f7887fa67e04127ad2d519dc30d7a5'
                 # Owner determination 2026-11-07: LFM2's terms are a notice.
                 entry['dependency_hint'] = entry['dependency_hint'].replace(
                     'after licence review and acceptance;',
@@ -93,7 +93,7 @@ class DetectorPins(unittest.TestCase):
         # RC9 selects shared inventory and log adapters from kilix-tui-utils.
         for package in before['packages']:
             if package['id'] == 'kilix-tui-utils':
-                package['source']['ref'] = '34863a1f0ce8836d4cc3114a00a97dac911e59aa'
+                package['source']['ref'] = 'b65ee7a46d11a6d4cd53f3bf8aa48c1c6f06bff7'
         # 2026-11-23: the twelve kilix-games entries move from 668faac to
         # 6d08a74 (Chess Bash review, SDK with the run-based convex fill).
         # Only their ref changes.
