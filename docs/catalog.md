@@ -103,7 +103,7 @@ original revision and game SDK.
 | `kilix-pdf` | app | [kilix-pdf](https://github.com/itsmygithubacct/kilix-pdf#readme) at `32dde4f5` | terminal |
 | `kilix-pdf-conversion` | app | [kilix-pdf-conversion](https://github.com/itsmygithubacct/kilix-pdf-conversion#readme) at `06d23487` | terminal |
 | `kilix-rtsp` | app | [kilix-rtsp](https://github.com/itsmygithubacct/kilix-rtsp#readme) at `bf5128f2` | terminal |
-| `kilix-nvr` | app | [kilix-nvr](https://github.com/itsmygithubacct/kilix-nvr#readme) at `c9b5c0cc` | terminal |
+| `kilix-nvr` | app | [kilix-nvr](https://github.com/itsmygithubacct/kilix-nvr#readme) at `fbc5f61b` | terminal |
 | `kilix-object-detect` | app | [kilix-object-detect](https://github.com/itsmygithubacct/kilix-object-detect#readme) at `aea80723` | terminal |
 | `kilix-tmux-manager` | app | system command `kilix tmux` | terminal |
 | `playalong` | app | [kilix-playalong](https://github.com/itsmygithubacct/kilix-playalong#readme) at `a11a0219` | terminal |

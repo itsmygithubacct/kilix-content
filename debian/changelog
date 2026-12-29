@@ -1,6 +1,7 @@
 kilix-content (0.4.0+packaging7) UNRELEASED; urgency=medium
 
   * Select the Needle and toolkit that follow a pane across a Kilix restart.
+  * Select Camera Recorder v0.2.4 and name the development files it needs.
 
  -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Tue, 29 Dec 2026 00:57:03 +0000
 

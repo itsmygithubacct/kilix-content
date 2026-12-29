@@ -29,7 +29,7 @@ class DetectorPins(unittest.TestCase):
         pins = {
             'kilix-amp': 'a66a010cc55d306d7a95e3bdefd536056e06bbbe',
             'kilix-object-detect': 'aea80723ff7cf667de567d833c306500d78ba735',
-            'kilix-nvr': 'c9b5c0cc27d377c06e29dbd9405b219e7a19e6f9',
+            'kilix-nvr': 'fbc5f61b3480a91a1850b34399064fcc43faa224',
         }
         catalog = verified_packaged_catalog()
         for name, ref in pins.items():
@@ -46,6 +46,10 @@ class DetectorPins(unittest.TestCase):
         for entry in before['content']:
             if entry['id'] in pins:
                 entry['source']['ref'] = pins[entry['id']]
+                if entry['id'] == 'kilix-nvr':
+                    # Recorder v0.2.4 checks camera certificates and draws PNGs.
+                    entry['dependency_hint'] = entry['dependency_hint'].replace(
+                        'sqlite3 and zlib', 'SQLite, OpenSSL, libpng and zlib')
             elif entry['id'] == 'kilix-pdf':
                 entry['source']['ref'] = '32dde4f57328b3b7c12330246e346e4150c8fee1'
             elif entry['id'] == 'kilix-pdf-conversion':
