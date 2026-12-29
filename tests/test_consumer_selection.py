@@ -67,7 +67,7 @@ CATALOG = ROOT / "src" / "kilix_content" / "catalog" / "plebian.json"
 # Codex rows, a Grok adapter and the kilix-tool-errors survey.
 # 3ccdd09 completes the cited-record adapter for OMP and Qwen sessions.
 # ae15cd9 adds shared inventory, Codex fork names and all transcript tiers.
-TUI_UTILS_REF = "58d21a916eb13bb03969903a0b3590d2d2ad0e57"
+TUI_UTILS_REF = "34863a1f0ce8836d4cc3114a00a97dac911e59aa"
 AMP_REF = "a66a010cc55d306d7a95e3bdefd536056e06bbbe"
 AMP_BUILD = ("make", "all", "runtime-check", "ENCODEC=1")
 ENCODEC_CONVERTER_REF = "22290fb4a0587d5b7f937e345c99aa5d599c2282"

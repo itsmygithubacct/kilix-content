@@ -6,7 +6,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-tui-utils",
-        "ref": "58d21a916eb13bb03969903a0b3590d2d2ad0e57"
+        "ref": "34863a1f0ce8836d4cc3114a00a97dac911e59aa"
       },
       "build": [
         "make",
@@ -1877,7 +1877,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/kilix-needle",
-        "ref": "36449df77575f4f8e16af0d2b4866b94eb1a3206"
+        "ref": "d05be0c0e61ab3b0c3ac67d1f324d58372b2cf89"
       },
       "binary": "kilix-needle",
       "build": [
