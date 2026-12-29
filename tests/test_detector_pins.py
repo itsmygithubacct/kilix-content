@@ -68,7 +68,7 @@ class DetectorPins(unittest.TestCase):
                 # licence records and never downloads one itself.
                 entry['source']['ref'] = 'a11a02195765f3411249587918864e95dbf1fd9b'
             elif entry['id'] == 'kilix-needle':
-                entry['source']['ref'] = 'd05be0c0e61ab3b0c3ac67d1f324d58372b2cf89'
+                entry['source']['ref'] = '36cb557b01ebfafc4d5a7e8decad1e3a28a5d52f'
                 # Owner determination 2026-11-07: LFM2's terms are a notice.
                 entry['dependency_hint'] = entry['dependency_hint'].replace(
                     'after licence review and acceptance;',

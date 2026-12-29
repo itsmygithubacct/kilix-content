@@ -114,7 +114,7 @@ original revision and game SDK.
 | `kilix-scheduled-task` | app | [kilix-scheduled-task](https://github.com/itsmygithubacct/kilix-scheduled-task#readme) at `4e7f15e7` | terminal |
 | `kilix-encodec-convert-24khz` | tool | [kilix-encodec](https://github.com/itsmygithubacct/kilix-encodec#readme) at `22290fb4` | terminal |
 | `kilix-encodec-convert-48khz` | tool | [kilix-encodec](https://github.com/itsmygithubacct/kilix-encodec#readme) at `22290fb4` | terminal |
-| `kilix-needle` | app | [kilix-needle](https://github.com/itsmygithubacct/kilix-needle#readme) at `d05be0c0` | terminal |
+| `kilix-needle` | app | [kilix-needle](https://github.com/itsmygithubacct/kilix-needle#readme) at `36cb557b` | terminal |
 | `kilix-claudex` | app | [kilix-claudex](https://github.com/itsmygithubacct/kilix-claudex#readme) at `1f9d3c9c` | terminal |
 | `kilix-help-llm` | app | [kilix-help-llm](https://github.com/itsmygithubacct/kilix-help-llm#readme) at `431b228a` | terminal |
 | `kilix-waydroid` | app | [kilix-waydroid](https://github.com/itsmygithubacct/kilix-waydroid#readme) at `9d1803df` | xpane |
