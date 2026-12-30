@@ -4,9 +4,10 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
 import unittest
+
+from tests.support.historical_catalog import historical_catalog
 import kilix_content as api
 import kilix_license as lic
 from kilix_license.agreement import STANDARD_POLICY
@@ -25,7 +26,7 @@ class BasicPitchAssetTests(unittest.TestCase):
             'models/nmp.onnx':(230444,MODEL_SHA),
             'notices/LICENSE-apache-2.0.txt':(11384,'929c910bae2152fa87199a5d0660e09263419b7eee6d4b301d05ee2aaf211c37'),
             'notices/NOTICE-basic-pitch.txt':(1034,'b810e55c0e3b520fabb45fc2ccc74880187bf84e309971968541cc812dcde905')})
-        before=json.loads(subprocess.check_output(['git','show','bc7ab69d6e0089729c7113b58563f3f0f0186301:src/kilix_content/catalog/plebian.json'],cwd=ROOT))
+        before = historical_catalog()
         after=json.loads((ROOT/'src/kilix_content/catalog/plebian.json').read_bytes())
         self.assertEqual(len(after['assets']),48)
         # Command-model releases have their own exact preservation contract.

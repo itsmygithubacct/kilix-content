@@ -10,7 +10,7 @@ class HelpActions(unittest.TestCase):
     def test_default_answers_preserve_separate_search_and_setup(self):
         catalog = verified_packaged_catalog()
         self.assertEqual(catalog.require('kilix-help-llm').ref,
-                         'fff647d0b0ac7e419a46fb2be2e47b1b52bfee04')
+                         '431b228a882756cc1e3a6410b46c8b7dc6e7d09a')
         root = Path(__file__).resolve().parents[1]
         raw = json.loads((root / 'src/kilix_content/catalog/plebian.json').read_bytes())
         help_app = next(app for app in raw['content'] if app['id'] == 'kilix-help-llm')

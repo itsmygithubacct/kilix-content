@@ -1,3 +1,44 @@
+kilix-content (0.4.0+packaging8) UNRELEASED; urgency=medium
+
+  * Select the toolkit that shows installed package versions, and the Needle
+    that carries it.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Tue, 29 Dec 2026 13:52:59 +0000
+
+kilix-content (0.4.0+packaging7) UNRELEASED; urgency=medium
+
+  * Select the Needle and toolkit that follow a pane across a Kilix restart.
+  * Select Camera Recorder v0.2.4 and name the development files it needs.
+  * Select the Camera Viewer that reads the same camera settings.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Tue, 29 Dec 2026 00:57:03 +0000
+
+kilix-content (0.4.0+packaging6) UNRELEASED; urgency=medium
+
+  * Select the 0.2.4 Needle and the toolkit commit it uses.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 25 Dec 2026 12:30:00 +0000
+
+kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1+needle1+help2+puzzllm1) UNRELEASED; urgency=medium
+
+  * Add PuzzLLM to the games catalog at its tested revision. Preserve the
+    twelve existing game pins and their build and launch settings.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Tue, 15 Dec 2026 06:53:45 +0000
+
+kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1+needle1+help2) UNRELEASED; urgency=medium
+
+  * Select the Help revision with complete package update, ownership and
+    recovery references for Plebian-OS 0.2.4.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Mon, 14 Dec 2026 21:14:12 +0000
+
+kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1+needle1) UNRELEASED; urgency=medium
+
+  * Update the Needle source and command-model provenance in the catalog.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Sat, 05 Dec 2026 15:18:00 +0000
+
 kilix-content (0.4.0+packaging5+granite1+speechremove1+yamnet1+help1+provenance1+tmuxgraphics1+nvr1) UNRELEASED; urgency=medium
 
   * Select the Camera Recorder with Frigate parity, the YAMNet provider and the optional Coral installer.

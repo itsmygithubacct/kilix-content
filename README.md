@@ -12,10 +12,9 @@ application and game menus.
 
 ## What it does
 
-- Holds one catalog, [`src/kilix_content/catalog/plebian.json`](src/kilix_content/catalog/plebian.json):
-  at this commit 1 package, 55 content entries (37 applications, 16 games,
-  2 tools) and 43 model assets. See [docs/catalog.md](docs/catalog.md) for the
-  full list.
+- Holds one [catalog](src/kilix_content/catalog/plebian.json) with 1 package,
+  58 content entries (39 applications, 17 games and 2 tools) and 48 model
+  assets. See [docs/catalog.md](docs/catalog.md) for the full list.
 - Installs Git content at an exact 40-character commit, builds it with an
   argv-only command (never a shell), verifies the checkout and atomically
   selects the result below a user-owned directory.
