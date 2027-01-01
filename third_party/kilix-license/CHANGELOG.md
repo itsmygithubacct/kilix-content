@@ -4,6 +4,9 @@ All notable changes to `kilix-license` are recorded here.
 
 ## Unreleased
 
+- Show the original Apache 2.0 licence and the published change notice for
+  `needle2-kilix-panes`. The base model and CPU runtime keep their own records.
+
 - The `lfm2-kilix-commands` modified-model statement is now the notice of
   delivery `lfm2-kilix-commands-20261115-v10` (`ad951c96`). The weight is still
   `lfm2-kilix-v5e1-wse-20261106.9`, byte for byte; the delivery ships each

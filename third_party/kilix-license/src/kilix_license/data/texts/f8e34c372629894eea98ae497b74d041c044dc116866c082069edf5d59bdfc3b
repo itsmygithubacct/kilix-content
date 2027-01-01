@@ -1,0 +1,21 @@
+Needle 2 fine-tune for Kilix panes and tabs, trained on 2026-09-28.
+Based on Cactus Compute Needle 2, Apache-2.0. Original licence retained.
+Upstream model https://huggingface.co/Cactus-Compute/needle2
+Base revision 32e9e3a93b205f786929697446ae669cf0a84579
+
+itsmygithubacct fine-tuned the weights and exported them as tuned.cact.
+The training code was Needle v2.0.9 at commit
+571fcd68f48b6649c91f353eb91d0a0c9b9135ce. Training used LoRA rank 16,
+alpha 32, quantisation-aware training, 4 epochs, batch size 16 and a
+learning rate of 0.0002. The adapter was merged into the weights.
+
+The data comprised 5,763 synthetic examples, including 576 held back for
+validation. The sentence templates and vocabularies were written for this
+project. All 48 source files match these two snapshots.
+
+https://github.com/itsmygithubacct/kilix-ml/tree/5e784b7bf24ae7609138416dfcc4715ef9973c77/domains/kilix_panes/corpus
+https://github.com/itsmygithubacct/kilix-needle/tree/50b3f47875e63d48b8169624c6b3908d84868596/corpus-supplement
+
+The export uses 4-bit embedding and mhc weights, 2-bit weights elsewhere
+and 8-bit activations.
+The confidence head was not tuned, so this model reports no confidence.

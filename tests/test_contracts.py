@@ -19,7 +19,7 @@ from kilix_content.receipt import (
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "src" / "kilix_content" / "contracts" / "kilix.content.asset-v3.schema.json"
 PUBLIC_SCHEMA = ROOT / "contracts" / "kilix.content.asset-v3.schema.json"
-KILIX_LICENSE_PIN = "fea4626fd6f6525ed1dfa0d53696b026dd3d1403"
+KILIX_LICENSE_PIN = "38c8b7abab8d7661c806bfd19bdf6be0b0728a1c"
 VENDORED = ROOT / "third_party" / "kilix-license"
 VENDORED_OBJECTS = ROOT / "third_party" / "kilix-license.objects.json"
 # Top-level kilix-license entries that are deliberately not vendored.
@@ -32,7 +32,7 @@ NOT_VENDORED = (
     "tools",
     "uv.lock",
 )
-VENDORED_FILE_COUNT = 224
+VENDORED_FILE_COUNT = 232
 
 
 def _git_oid(kind: bytes, body: bytes) -> str:
@@ -143,6 +143,72 @@ class ContractTests(unittest.TestCase):
             if path == catalog:
                 body = body.replace(insert_new, insert_old)
             self.assertEqual(_git_oid(b"blob", body), oid, path)
+
+    def test_repin_preserves_local_records_and_checks_the_new_loader_first(self):
+        from tools import vendored_kilix_license as vendor
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            repo = root / "upstream"
+            repo.mkdir()
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                     "-C", str(repo), *args], stderr=subprocess.PIPE, text=True
+                ).strip()
+
+            def commit():
+                git("add", "-f", ".")
+                git("commit", "-qm", "Fixture")
+                return git("rev-parse", "HEAD")
+
+            git("init", "-q", "--object-format=sha1")
+            for name in NOT_VENDORED:
+                (repo / name).touch()
+            catalog = repo / vendor.LOCAL_CATALOG_PATCH
+            catalog.parent.mkdir(parents=True)
+            original = (vendor._CATALOG_INSERT_OLD + b"\n") * 2
+            catalog.write_bytes(original)
+            old = commit()
+            local = root / "third_party/kilix-license"
+            loader = local / vendor.LOCAL_CATALOG_PATCH
+            loader.parent.mkdir(parents=True)
+            loader.write_bytes((vendor._CATALOG_INSERT_NEW + b"\n") * 2)
+            for name in vendor.LOCAL_RECORD_EXTRAS:
+                (local / name).parent.mkdir(parents=True, exist_ok=True)
+                (local / name).write_bytes(name.encode())
+            pin = local.with_suffix(".pin")
+            pin.write_text(old + "\n")
+            (root / "tools").mkdir()
+            script = root / "tools/vendored_kilix_license.py"
+            shutil.copyfile(vendor.__file__, script)
+
+            def refresh(*args):
+                return subprocess.run(
+                    [sys.executable, str(script), "--repo", str(repo), *args],
+                    capture_output=True, text=True, cwd=root
+                )
+
+            initial = refresh("--write")
+            self.assertEqual(initial.returncode, 0, initial.stderr)
+            catalog.write_bytes(b"unexpected loader\n")
+            rejected = refresh("--old", old, "--repin", commit())
+            self.assertIn("insertion points", rejected.stderr)
+            self.assertEqual(pin.read_text().strip(), old)
+            catalog.write_bytes(b"# changed\n" + original)
+            collision = repo / vendor.LOCAL_RECORD_EXTRAS[-1]
+            collision.touch()
+            rejected = refresh("--old", old, "--repin", commit())
+            self.assertIn("overlaps", rejected.stderr)
+            self.assertEqual(pin.read_text().strip(), old)
+            collision.unlink()
+            new = commit()
+            result = refresh("--old", old, "--repin", new)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(pin.read_text().strip(), new)
+            self.assertEqual(loader.read_bytes(), b"# changed\n" + (vendor._CATALOG_INSERT_NEW + b"\n") * 2)
+            for name in vendor.LOCAL_RECORD_EXTRAS:
+                self.assertEqual((local / name).read_bytes(), name.encode())
 
     def test_repin_refuses_a_wrong_old_value_or_a_changed_vendored_tree(self) -> None:
         """--repin is the only way the pin moves, and it is guarded (C2f)."""

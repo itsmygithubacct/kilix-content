@@ -2,6 +2,7 @@
 
 VERSIONS = {'lfm3-kilix-commands': 'lfm3-kilix-commands-20261103-v1',
             'lfm2-kilix-commands': 'lfm2-kilix-commands-20261115-v10',
+            'needle2-kilix-panes': 'needle2-kilix-panes-20270101-v9',
             'needle3-kilix-commands': 'needle3-kilix-commands-20261026-v9'}
 
 

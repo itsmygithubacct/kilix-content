@@ -15,7 +15,7 @@ class PDFPinTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[1]
         before = historical_catalog()
         after=json.loads((root/'src/kilix_content/catalog/plebian.json').read_bytes())
-        self.assertEqual(len(after['assets']),48)
+        self.assertEqual(len(after['assets']),49)
         for document in (before, after):
             document['assets']=[asset for asset in document['assets']
                                 if asset['id'] not in ('basic-pitch-icassp-2022-onnx',
@@ -25,7 +25,7 @@ class PDFPinTests(unittest.TestCase):
                                                        'faster-whisper-medium-en',
                                                        'demucs-htdemucs-6s',
                                                        'faster-whisper-large-v3',
-                                                       'lfm2-kilix-commands', 'lfm3-kilix-commands')]
+                                                       'needle2-kilix-panes', 'lfm2-kilix-commands', 'lfm3-kilix-commands')]
         self.assertEqual(before['assets'],after['assets'])
         # Application actions can advance independently of model asset bytes.
         # The selected consumer pins and model assets above remain checked.

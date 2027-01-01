@@ -1,0 +1,34 @@
+{
+  "schema": "kilix.license.needle2-panes-determination/v1",
+  "authority": {
+    "model": "Cactus-Compute/needle2",
+    "base_revision": "32e9e3a93b205f786929697446ae669cf0a84579",
+    "source": "https://huggingface.co/Cactus-Compute/needle2/blob/32e9e3a93b205f786929697446ae669cf0a84579/README.md",
+    "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "release": "https://github.com/itsmygithubacct/kilix-needle/releases/tag/needle2-kilix-panes-20270101-v9",
+    "archive_sha256": "8401c73f70358a30a865f795b04002f7c4c06ceed00dc245204dbed1c5e2bbb9",
+    "modified_model_sha256": "f8e34c372629894eea98ae497b74d041c044dc116866c082069edf5d59bdfc3b"
+  },
+  "records": [
+    {
+      "advisories": [],
+      "binding_conditions": [],
+      "components": [],
+      "decision_class": "affirmative",
+      "id": "needle2-kilix-panes",
+      "licence_ids": [
+        "Apache-2.0"
+      ],
+      "licence_text_id": "debian/common-licenses/Apache-2.0",
+      "licensor": "Cactus Compute, Inc.",
+      "schema": "kilix.license.record/v1",
+      "statements": [
+        {
+          "id": "modified-model",
+          "text_sha256": "f8e34c372629894eea98ae497b74d041c044dc116866c082069edf5d59bdfc3b"
+        }
+      ],
+      "text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ]
+}

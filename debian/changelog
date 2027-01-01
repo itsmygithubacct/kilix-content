@@ -1,3 +1,11 @@
+kilix-content (0.4.0+packaging9) UNRELEASED; urgency=medium
+
+  * Add the Needle 2 panes model with its Apache licence, modification
+    notice, gates and checksums. Keep all existing model records intact.
+  * Preserve the local Qwen records when updating the licence library.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 01 Jan 2027 15:06:23 +0000
+
 kilix-content (0.4.0+packaging8) UNRELEASED; urgency=medium
 
   * Select the toolkit that shows installed package versions, and the Needle

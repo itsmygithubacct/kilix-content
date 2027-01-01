@@ -1063,6 +1063,16 @@ class AssetSpec:
                     and re.fullmatch(re.escape(asset_id) + r"-[0-9]{8}-v[1-9][0-9]*", version)):
                 owned_archive_url = ("https://github.com/itsmygithubacct/kilix-needle/releases/download/"
                                      + version + "/" + version + ".tar.gz")
+            # Only the published panes archive qualifies for this exception.
+            if (asset_id == "needle2-kilix-panes" and provider == "kilix-needle"
+                    and consumer_schema == "kilix.needle2.panes/v1"
+                    and source_mode == "upstream-archive"
+                    and licenses[0].license_id == "apache-2.0"
+                    and provenance_project == "itsmygithubacct/kilix-needle"
+                    and provenance_revision == "d4f214d9f03c5e1822c5e0809913d91f6e7786ce"
+                    and version == "needle2-kilix-panes-20270101-v9"):
+                owned_archive_url = ("https://github.com/itsmygithubacct/kilix-needle/releases/download/"
+                                     + version + "/" + version + ".tar.gz")
             # The optional Needle 3 model is also a Kilix-trained derivative.
             # Permit only its named versioned archive and original model licence.
             if (asset_id == "needle3-kilix-commands" and provider == "kilix-needle"

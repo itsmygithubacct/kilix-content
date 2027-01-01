@@ -20,6 +20,7 @@ LICENSE_SRC = ROOT / "third_party" / "kilix-license" / "src"
 TEXTS = LICENSE_SRC / "kilix_license" / "data" / "texts"
 
 PIN_NAMES = (
+    "needle2-kilix-panes.json",
     "needle3-kilix-commands.json",
     "lfm2-kilix-commands.json",
     "lfm3-kilix-commands.json",
@@ -98,6 +99,7 @@ PIN_NAMES = (
 LICENSORS = {
     "basic-pitch-icassp-2022-onnx": ["Spotify AB"],
     "demucs-htdemucs-6s": ["Meta Platforms, Inc. and affiliates"],
+    "needle2-kilix-panes": ["Cactus Compute, Inc."],
     "needle3-kilix-commands": ["Cactus Compute, Inc.", "needle-rs contributors"],
     "lfm3-kilix-commands": ["Liquid AI, Inc.", "ggml and bundled runtime contributors"],
     "lfm2-kilix-commands": ["Liquid AI, Inc.", "ggml and bundled runtime contributors"],
@@ -243,6 +245,10 @@ def notice_files(record) -> list[dict[str, object]]:
     if record.id == "basic-pitch-icassp-2022-onnx":
         notice = next(s for s in record.statements if s.id == "upstream-notice")
         files.append(notice_blob(notice.text_sha256, "notices/NOTICE-basic-pitch.txt", record.id))
+        return files
+    if record.id == 'needle2-kilix-panes':
+        changed = next(item for item in record.statements if item.id == 'modified-model')
+        files.append(notice_blob(changed.text_sha256, 'notices/modified-model.txt', record.id))
         return files
     if record.id == 'needle3-kilix-commands':
         runtime = next(x for x in record.components if x.id == 'cached-runtime')

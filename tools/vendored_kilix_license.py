@@ -5,13 +5,13 @@ third_party/kilix-license.objects.json holds the pinned commit object and the
 git tree objects on every vendored path. The suite (tests/test_contracts.py)
 checks offline that the pin hashes to that commit, the commit to its root
 tree, each tree to its entries, and every vendored file to its blob id. So
-the vendored bytes are exactly what `git archive <pin>` yields for those
-paths, and neither a file nor this record can be changed alone.
+the upstream files match `git archive <pin>` after reversing the two local
+loader insertions. The four local Qwen files stay separate from the pin.
 
 With --repo PATH (a kilix-license repository holding the pin):
   --check  (default) fail unless the record equals the repository's objects
-           and every vendored file equals its `git archive <pin>` member,
-           with no file missing or extra.
+           and each upstream file matches its `git archive <pin>` member.
+           Only the declared local additions may be present.
   --write  regenerate the record from the repository. It never re-vendors.
   --repin NEW --old OLD
            move the pin to NEW and re-vendor from `git archive NEW`. The pin
@@ -51,8 +51,8 @@ EXCLUDED = (
 )
 TREE_MODE = "40000"
 FILE_MODES = ("100644", "100755")
-# Local catalogue additions. The upstream pin does not move. These paths are
-# absent from that commit. catalog.py is the one pinned file this lane edits,
+# Local catalogue additions. These paths must be absent from the pinned
+# commit. catalog.py is the one pinned file this lane edits,
 # and only so the loader reads the new record directory.
 LOCAL_RECORD_EXTRAS = (
     "src/kilix_license/data/determinations-qwen35-4b-q4km.json",
@@ -266,10 +266,10 @@ def check_repo(repo: str) -> str:
         if path.split("/", 1)[0] not in EXCLUDED
     }
     files = vendored_files()
-    if sorted(files) != sorted(wanted):
+    if set(files) - set(LOCAL_RECORD_EXTRAS) != set(wanted):
         raise VendorError("vendored paths differ from git archive of the pin")
     for path, body in wanted.items():
-        if files[path] != body:
+        if restored_pinned_bytes(path, files[path]) != body:
             raise VendorError(f"vendored {path} differs from git archive of the pin")
         if git_oid("blob", body) != blobs[path]:
             raise VendorError(f"git archive member {path} is not the recorded blob")
@@ -277,7 +277,7 @@ def check_repo(repo: str) -> str:
         f"{hashlib.sha256(files[path]).hexdigest()}  {path}\n" for path in sorted(files)
     )
     return (
-        f"{len(files)} vendored files equal git archive {read_pin()} "
+        f"{len(wanted)} upstream files match git archive {read_pin()} "
         f"(archive has {len(archive)} files; {len(archive) - len(wanted)} under "
         f"excluded top-level entries); sha256sum listing digest "
         f"{hashlib.sha256(listing.encode('utf-8')).hexdigest()}"
@@ -335,7 +335,19 @@ def repin(repo: str, new_pin: str, old_pin: str) -> str:
     }
     if not wanted:
         raise VendorError(f"git archive {new_pin} vendors no file")
+    # Keep the local records in place and reapply their two loader entries.
+    # Check the new archive before removing any files from the old pin.
+    if set(wanted).intersection(LOCAL_RECORD_EXTRAS):
+        raise VendorError("new pin overlaps the local Qwen records")
+    catalog, executable = wanted.get(LOCAL_CATALOG_PATCH, (b"", False))
+    if catalog.count(_CATALOG_INSERT_OLD) != 2 or _CATALOG_INSERT_NEW in catalog:
+        raise VendorError("new pin lacks the expected catalogue insertion points")
+    wanted[LOCAL_CATALOG_PATCH] = (
+        catalog.replace(_CATALOG_INSERT_OLD, _CATALOG_INSERT_NEW), executable
+    )
     for path in sorted(VENDORED.rglob("*"), reverse=True):
+        if path.relative_to(VENDORED).as_posix() in LOCAL_RECORD_EXTRAS:
+            continue
         if "__pycache__" in path.relative_to(VENDORED).parts:
             continue
         if path.is_symlink() or path.is_file():

@@ -2099,6 +2099,80 @@
   "assets": [
     {
       "compatibility": {
+        "consumer_schema": "kilix.needle2.panes/v1",
+        "maximum": 1,
+        "minimum": 1
+      },
+      "files": [
+        {
+          "bytes": 1544,
+          "path": "RELEASE.txt",
+          "sha256": "a3774c413e3259dfe49faec906b85011b15ee63cbfe467d95a395654d7bc7e63"
+        },
+        {
+          "bytes": 422,
+          "path": "SHA256SUMS",
+          "sha256": "58823ef7611209ad2b1d17d19f435364111b2fb31c704b9c197c318af5c42361"
+        },
+        {
+          "bytes": 11649,
+          "path": "gates.json",
+          "sha256": "ca9effce6ce59ebbde77d7ad44944d180074ddeb9ee178be4e7d1dc190d59732"
+        },
+        {
+          "bytes": 11358,
+          "path": "notices/LICENSE-apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "bytes": 1184,
+          "path": "notices/modified-model.txt",
+          "sha256": "f8e34c372629894eea98ae497b74d041c044dc116866c082069edf5d59bdfc3b"
+        },
+        {
+          "bytes": 13737807,
+          "path": "tuned.cact",
+          "sha256": "9a0b735e0eb0a976fb767343ddb0b1f78f0614c58bc318e5f24b961fefbab95f"
+        }
+      ],
+      "id": "needle2-kilix-panes",
+      "label": "needle2-kilix-panes",
+      "licenses": [
+        {
+          "decision": "affirmative",
+          "id": "apache-2.0",
+          "licensors": [
+            "Cactus Compute, Inc."
+          ],
+          "record_digest": "2c8b5aa094940d9f735ea5d6f497637559eef94a3d077d2ab3c85c95cb56cef7",
+          "text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "provider": "kilix-needle",
+      "schema": "kilix.content.asset/v3",
+      "sizes": {
+        "download_bytes": 13036065,
+        "installed_bytes": 13763964,
+        "temporary_bytes": 26800029
+      },
+      "source": {
+        "archive_bytes": 13036065,
+        "archive_sha256": "8401c73f70358a30a865f795b04002f7c4c06ceed00dc245204dbed1c5e2bbb9",
+        "format": "tar",
+        "mode": "upstream-archive",
+        "provenance": {
+          "project": "itsmygithubacct/kilix-needle",
+          "revision": "d4f214d9f03c5e1822c5e0809913d91f6e7786ce",
+          "original_url": "https://github.com/itsmygithubacct/kilix-needle/releases/download/needle2-kilix-panes-20270101-v9/needle2-kilix-panes-20270101-v9.tar.gz"
+        },
+        "root": "needle2-kilix-panes-20270101-v9",
+        "url": "https://github.com/itsmygithubacct/kilix-needle/releases/download/needle2-kilix-panes-20270101-v9/needle2-kilix-panes-20270101-v9.tar.gz"
+      },
+      "stream": "F104",
+      "version": "needle2-kilix-panes-20270101-v9"
+    },
+    {
+      "compatibility": {
         "consumer_schema": "kilix.needle3.model/v1",
         "maximum": 1,
         "minimum": 1

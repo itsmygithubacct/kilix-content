@@ -87,6 +87,12 @@ is not how this works: at asset/v3 the manifest determines the installed tree
 for every mode alike, so supply is an acquisition available for **all** of
 them rather than a record shape that marks a few.
 
+The `needle2-kilix-panes` archive supplies the tuned Needle 2 weights for
+pane requests. It includes the evaluation report, checksums, Apache 2.0
+licence and modification notice. Kilix Needle uses the separately verified
+`needle2-runtime` library with these weights. The stock `needle2` asset remains
+available for other jobs and for users who switch back to stock.
+
 ## Converter prerequisites
 
 For explicitly accepted `upstream-convert` models,
