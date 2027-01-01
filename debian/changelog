@@ -1,3 +1,10 @@
+kilix-content (0.4.0+packaging10) UNRELEASED; urgency=medium
+
+  * Select the Needle revision with the reviewed admin actions and
+    automatic use of the covered panes model.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 01 Jan 2027 15:19:25 +0000
+
 kilix-content (0.4.0+packaging9) UNRELEASED; urgency=medium
 
   * Add the Needle 2 panes model with its Apache licence, modification
